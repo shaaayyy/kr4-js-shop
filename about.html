@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>О магазине синтезаторов FREQ</title>
+    <meta
+      name="description"
+      content="Что представлено в магазине FREQ и как выбрать студийное оборудование. Ответы на вопросы о подключении синтезаторов, плагинах и оформлении заявки."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://shaaayyy.github.io/kr3-responsive-shop/about.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="FREQ" />
+    <meta property="og:title" content="О магазине синтезаторов FREQ" />
+    <meta
+      property="og:description"
+      content="Что представлено в магазине FREQ и как выбрать студийное оборудование. Ответы на вопросы о подключении синтезаторов, плагинах и оформлении заявки."
+    />
+    <meta property="og:url" content="https://shaaayyy.github.io/kr3-responsive-shop/about.html" />
+    <meta
+      property="og:image"
+      content="https://shaaayyy.github.io/kr3-responsive-shop/images/korg-minilogue-xd.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Чёрный синтезатор Korg minilogue xd показан под углом: впереди белые и чёрные клавиши, на наклонной панели видны ряды регуляторов и переключателей."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/main.js?v=descriptive-alt" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+    <header class="header">
+      <div class="header__brandbar">
+        <div class="container header__inner">
+          <a class="header-brand" href="index.html" aria-label="FREQ — главная"
+            ><span class="header-brand__icon"
+              ><svg
+                viewBox="0 0 32 32"
+                width="27"
+                height="27"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 13v6m6-12v18m6-22v26m6-22v18m6-12v6" /></svg></span
+            ><span class="brand-name">FREQ</span></a
+          >
+          <div class="header__actions">
+            <button
+              class="account-button"
+              type="button"
+              data-account
+              aria-haspopup="dialog"
+              aria-controls="account-dialog"
+            >
+              <span class="account-button__icon" aria-hidden="true"></span
+              ><span class="account-button__label">Личный кабинет</span></button
+            ><button
+              class="cart-button"
+              type="button"
+              data-cart
+              aria-haspopup="dialog"
+              aria-controls="cart-dialog"
+            >
+              Корзина <span class="cart-count">0</span>
+            </button>
+          </div>
+          <button
+            class="menu-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="navigation"
+            aria-label="Открыть меню"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+      <div class="header__navrow">
+        <div class="container header__navinner">
+          <form class="header-search" action="catalog.html" method="get" role="search">
+            <label class="sr-only" for="header-query">Поиск оборудования</label
+            ><input
+              id="header-query"
+              name="q"
+              type="search"
+              placeholder="Поиск оборудования"
+              maxlength="100"
+            /><button type="submit" aria-label="Найти товар">
+              <svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="10.5" cy="10.5" r="5.5" />
+                <path d="m15 15 4 4" />
+              </svg>
+            </button>
+          </form>
+          <nav class="nav" id="navigation" aria-label="Основная навигация">
+            <a class="nav__link" href="index.html">Главная</a
+            ><a class="nav__link" href="catalog.html">Каталог</a
+            ><a class="nav__link nav__link--active" href="about.html" aria-current="page"
+              >О магазине</a
+            ><a class="nav__link" href="contacts.html">Контакты</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main tabindex="-1" id="main" class="page-main page-main--about">
+      <nav class="breadcrumbs container" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a><span>/</span><span aria-current="page">О магазине</span>
+      </nav>
+      <section class="section section--top container">
+        <h1 class="page-title">О магазине <span class="accent">FREQ</span></h1>
+        <p class="lead">Аппаратные синтезаторы и программные эмуляции студийного оборудования.</p>
+        <div class="feature-grid">
+          <article class="contact-card">
+            <h2>Аппаратные инструменты</h2>
+            <p>
+              Сравните клавиатуры, полифонию и разъёмы моделей Korg, Arturia, Yamaha, Novation,
+              Roland и Sequential.
+            </p>
+            <a class="text-link" href="catalog.html?category=hardware">Смотреть аппаратуру</a>
+          </article>
+          <article class="contact-card">
+            <h2>Эмуляции оборудования</h2>
+            <p>
+              Цифровые модели компрессоров, магнитофонов, дилеев и ревербераторов. Прототип указан в
+              каждой карточке.
+            </p>
+            <a class="text-link" href="catalog.html?category=effect">Смотреть эмуляции</a>
+          </article>
+        </div>
+      </section>
+      <section
+        class="container section page-feature about-faq"
+        id="faq"
+        aria-labelledby="about-faq-title"
+      >
+        <h2 id="about-faq-title">Часто задаваемые вопросы</h2>
+        <div class="faq">
+          <details>
+            <summary>Как выбрать аппаратный синтезатор?</summary>
+            <p>
+              Для басовых партий и лидов часто подходит монофоническая модель. Для аккордов
+              выбирайте полифоническую и проверяйте число голосов. В каталоге можно сравнить до трёх
+              инструментов по клавиатуре, звуковому движку и полифонии.
+            </p>
+          </details>
+          <details>
+            <summary>Как подключить синтезатор к компьютеру?</summary>
+            <p>
+              Для записи звука подключите линейные выходы к аудиоинтерфейсу. Для передачи нот и
+              команд используйте MIDI или USB-MIDI, если они предусмотрены вашей моделью.
+            </p>
+          </details>
+          <details>
+            <summary>Чем эмуляция отличается от аппаратуры?</summary>
+            <p>
+              Эмуляция работает в программе для записи звука и воспроизводит конкретное устройство
+              или его алгоритм. Название прототипа и ссылка на требования производителя указаны в
+              карточке плагина.
+            </p>
+          </details>
+          <details>
+            <summary>Как узнать стоимость доставки?</summary>
+            <p>
+              При добавлении физического товара в форме появляется поле города. Итог в корзине
+              включает товары. Стоимость доставки рассчитывается отдельно, вне сайта.
+            </p>
+          </details>
+          <details>
+            <summary>Подойдёт ли MIDI-клавиатура вместо синтезатора?</summary>
+            <p>
+              Обычная MIDI-клавиатура передаёт ноты и команды, а для звука ей нужен внешний
+              инструмент или плагин. Аппаратный синтезатор сам создаёт звук.
+            </p>
+          </details>
+          <details>
+            <summary>Чем гибридный синтезатор отличается от аналогового?</summary>
+            <p>
+              Гибридный инструмент совмещает аналоговые и цифровые компоненты. Например, цифровые
+              генераторы могут проходить через аналоговый фильтр. Устройство звукового тракта
+              указано в карточке модели.
+            </p>
+          </details>
+          <details>
+            <summary>Что значит «послекасание» в характеристиках?</summary>
+            <p>
+              Клавиатура с послекасанием реагирует на дополнительное давление после нажатия клавиши.
+              В зависимости от модели им можно управлять фильтром, вибрато или другим параметром.
+            </p>
+          </details>
+          <details>
+            <summary>Какие параметры удобно сравнивать перед покупкой?</summary>
+            <p>
+              Сопоставьте число клавиш, полифонию, тип звукового движка и разъёмы. Чтобы увидеть
+              данные рядом, отметьте до трёх позиций кнопкой «Сравнить».
+            </p>
+          </details>
+          <details>
+            <summary>Можно ли использовать эмуляцию вместе с аппаратным синтезатором?</summary>
+            <p>
+              Да. Запишите синтезатор на аудиодорожку и добавьте плагин как эффект. Перед установкой
+              проверьте поддержку формата плагина в своей программе.
+            </p>
+          </details>
+          <details>
+            <summary>Где сохраняются корзина и избранное?</summary>
+            <p>
+              Они хранятся в текущем браузере. На другом устройстве или после очистки данных сайта
+              списки могут быть пустыми.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__intro">
+            <a class="footer-brand" href="index.html" aria-label="FREQ — главная"
+              ><span class="header-brand__icon"
+                ><svg
+                  viewBox="0 0 32 32"
+                  width="27"
+                  height="27"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 13v6m6-12v18m6-22v26m6-22v18m6-12v6" /></svg></span
+              ><span class="brand-name">FREQ</span></a
+            >
+            <p class="footer__caption">Синтезаторы и студийное оборудование</p>
+          </div>
+          <nav class="footer__links" aria-label="Навигация в подвале">
+            <h2>Навигация</h2>
+            <ul class="footer__link-list">
+              <li><a href="index.html">Главная</a></li>
+              <li><a href="catalog.html">Каталог</a></li>
+              <li><a href="about.html">О магазине</a></li>
+              <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+          </nav>
+          <div class="footer__contacts">
+            <h2>Связаться с нами</h2>
+            <address class="footer__contact-list">
+              <a class="footer__contact-row" href="contacts.html#location-title"
+                ><svg
+                  class="footer__contact-icon"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z" />
+                  <circle cx="12" cy="10" r="2.5" /></svg
+                ><span>Москва, Пресненская набережная, 2</span></a
+              >
+              <div class="footer__contact-row">
+                <svg
+                  class="footer__contact-icon"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4c-8 2-17-7-15-15Z" /></svg
+                ><span>+7 (495) 258-18-24</span>
+              </div>
+              <div class="footer__contact-row">
+                <svg
+                  class="footer__contact-icon"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M12 7v5l3 2" /></svg
+                ><span>Ежедневно, 10:00–18:00 по Москве</span>
+              </div>
+              <div class="footer__contact-row">
+                <svg
+                  class="footer__contact-icon"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path d="m4 7 8 6 8-6" /></svg
+                ><span>support@freq-shop.example</span>
+              </div>
+            </address>
+            <section class="footer__socials" aria-labelledby="social-title">
+              <h2 id="social-title">Мы в соцсетях</h2>
+              <ul class="social-links">
+                <li>
+                  <a href="https://vk.com/search?c%5Bq%5D=FREQ&amp;c%5Bsection%5D=communities"
+                    >ВКонтакте</a
+                  >
+                </li>
+                <li><a href="https://t.me/freq_plugins_club">Telegram</a></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+        <div class="footer__bottom"><small>© 2026 FREQ. Все права защищены.</small></div>
+      </div>
+    </footer>
+    <dialog
+      class="modal account-dialog"
+      id="account-dialog"
+      aria-labelledby="account-title"
+      aria-describedby="account-description"
+    >
+      <div class="modal__header">
+        <h2 id="account-title">Личный кабинет</h2>
+        <button
+          class="icon-button"
+          type="button"
+          data-account-close
+          aria-label="Закрыть личный кабинет"
+          autofocus
+        >
+          ×
+        </button>
+      </div>
+      <p id="account-description">Регистрация и вход доступны в этом браузере.</p>
+      <form class="account-form" method="dialog">
+        <label for="account-login">Логин</label>
+        <input id="account-login" name="login" autocomplete="username" maxlength="60" required />
+        <div class="account-form__field" data-registration-email>
+          <label for="account-email">Электронная почта</label>
+          <input
+            id="account-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            required
+          />
+        </div>
+        <label for="account-password">Пароль</label>
+        <input
+          id="account-password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          minlength="8"
+          maxlength="128"
+          required
+        />
+        <button class="button" type="submit">Зарегистрироваться</button>
+        <p class="account-form__status" role="status"></p>
+      </form>
+      <section class="account-profile" hidden aria-labelledby="account-favorites-title">
+        <div class="account-profile__header">
+          <div>
+            <strong data-profile-login></strong>
+            <p data-profile-email></p>
+          </div>
+          <button class="button button--outline" type="button" data-account-logout>Выйти</button>
+        </div>
+        <h3 id="account-favorites-title">Избранное</h3>
+        <p data-account-empty>В избранном пока нет товаров.</p>
+        <ul class="account-favorites" data-account-favorites></ul>
+      </section>
+    </dialog>
+    <dialog class="modal" id="cart-dialog" aria-labelledby="cart-title">
+      <div class="modal__header">
+        <h2 id="cart-title">Корзина</h2>
+        <button class="icon-button" type="button" data-close aria-label="Закрыть корзину">×</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="modal__total">Итого <strong id="cart-total">0 ₽</strong></div>
+      <a class="button" href="order.html" id="checkout">Перейти к заявке</a>
+      <p class="muted">Корзина сохраняется в этом браузере.</p>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <a class="back-to-top" href="#top" aria-label="Наверх страницы" title="Наверх страницы" hidden
+      ><span class="back-to-top__progress" aria-hidden="true"></span>
+      <svg
+        class="back-to-top__icon"
+        width="26"
+        height="26"
+        viewBox="0 0 26 26"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6.5 10 6.5-6 6.5 6" />
+        <path d="M8 17v4m5-9v9m5-6v6" />
+      </svg>
+    </a>
+    <aside class="support-widget" aria-label="Поддержка FREQ">
+      <button
+        class="support-widget__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="support-panel"
+        aria-label="Чат с консультантом"
+        title="Чат с консультантом"
+      >
+        <svg
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 11.5a8 8 0 0 1-8 8H5l1.3-3.1A8 8 0 1 1 20 11.5Z" />
+          <path d="M9 12h6" />
+        </svg>
+        <span>Чат с консультантом</span>
+      </button>
+      <section
+        class="support-widget__panel"
+        id="support-panel"
+        aria-labelledby="support-title"
+        hidden
+      >
+        <div class="support-widget__header">
+          <span class="support-widget__avatar" aria-hidden="true">F</span>
+          <div class="support-widget__identity">
+            <h2 id="support-title">Консультант FREQ</h2>
+            <p>Автоматические ответы</p>
+          </div>
+          <button class="icon-button support-widget__close" type="button" aria-label="Закрыть чат">
+            ×
+          </button>
+        </div>
+        <div
+          class="support-widget__messages"
+          role="log"
+          aria-live="polite"
+          aria-label="Сообщения чата"
+        >
+          <p class="support-widget__message">Здравствуйте! Чем могу вам помочь?</p>
+        </div>
+        <form class="support-widget__form">
+          <label class="sr-only" for="support-question">Ваш вопрос</label>
+          <input
+            id="support-question"
+            name="question"
+            placeholder="Задайте интересующий вас вопрос"
+            required
+            maxlength="200"
+            autocomplete="off"
+          />
+          <button class="button" type="submit" aria-label="Отправить вопрос">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m3 10 18-7-4.5 18-5.8-6.3L3 10Z" />
+              <path d="m10.7 14.7 4.8-4.8" />
+            </svg>
+          </button>
+        </form>
+      </section>
+    </aside>
+  </body>
+</html>
