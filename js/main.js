@@ -1,359 +1,45 @@
-const PRODUCTS = [
-  [
-    'Korg minilogue xd',
-    'Гибридный синтезатор с аналоговым трактом и цифровым Multi Engine',
-    'hardware',
-    86990,
-    '',
-    '',
-    'СИНТЕЗАТОР',
-    'Аппаратура',
-    'Korg',
-    'korg-minilogue-xd.jpg',
-  ],
-  [
-    'Arturia MiniFreak',
-    'Цифровые генераторы, аналоговые фильтры и секвенсор',
-    'hardware',
-    79990,
-    '',
-    '',
-    'СИНТЕЗАТОР',
-    'Аппаратура',
-    'Arturia',
-    'arturia-minifreak.png',
-  ],
-  [
-    'Yamaha reface CS',
-    'Компактный синтезатор с аналоговым моделированием и встроенными динамиками',
-    'hardware',
-    56990,
-    '',
-    '',
-    'СИНТЕЗАТОР',
-    'Аппаратура',
-    'Yamaha',
-    'yamaha-reface-cs.webp',
-  ],
-  [
-    'Novation Bass Station II',
-    'Аналоговый синтезатор для баса и лидов с арпеджиатором',
-    'hardware',
-    62990,
-    '',
-    '',
-    'СИНТЕЗАТОР',
-    'Аппаратура',
-    'Novation',
-    'novation-bass-station-ii.webp',
-  ],
-  [
-    'Roland JUNO-X',
-    'Полифонический синтезатор ZEN-Core с моделями JUNO-60 и JUNO-106',
-    'hardware',
-    234990,
-    '',
-    '',
-    'СИНТЕЗАТОР',
-    'Аппаратура',
-    'Roland',
-    'roland-juno-x.jpg',
-  ],
-  [
-    'Sequential Take 5',
-    'Пятиголосный синтезатор с аналоговыми генераторами и фильтром',
-    'hardware',
-    174990,
-    '',
-    '',
-    'СИНТЕЗАТОР',
-    'Аппаратура',
-    'Sequential',
-    'sequential-take-5.png',
-  ],
-  [
-    'CLA-2A',
-    'Teletronix LA-2A',
-    'effect',
-    4490,
-    '',
-    '',
-    'КОМПРЕССОР',
-    'Waves',
-    'Waves',
-    'cla-2a.png',
-  ],
-  [
-    'Virtual Buss Compressors',
-    'Шинный компрессор SSL 4000 в модели FG-Grey',
-    'effect',
-    0,
-    '',
-    '',
-    'КОМПРЕССИЯ',
-    'Slate Digital',
-    'Slate Digital',
-    'virtual-buss-compressors.jpg',
-  ],
-  [
-    'Decapitator',
-    'Ampex 350, Neve 1057 и Thermionic Culture Vulture',
-    'effect',
-    6990,
-    '',
-    '',
-    'САТУРАЦИЯ',
-    'Soundtoys',
-    'Soundtoys',
-    'decapitator.png',
-  ],
-  [
-    'EchoBoy',
-    'Roland RE-201 Space Echo, Echoplex EP-3 и Ampex ATR-102',
-    'effect',
-    6990,
-    '',
-    '',
-    'ДИЛЕЙ',
-    'Soundtoys',
-    'Soundtoys',
-    'echoboy.png',
-  ],
-  [
-    'Valhalla Delay',
-    'Режим Space моделирует Roland RE-201 и RE-301',
-    'effect',
-    4990,
-    '',
-    '',
-    'ДИЛЕЙ',
-    'Valhalla DSP',
-    'Valhalla DSP',
-    'valhalla-delay.jpg',
-  ],
-  [
-    'CLA-76',
-    '1176 в вариантах Blue Stripe и Blackface',
-    'effect',
-    4490,
-    '',
-    '',
-    'КОМПРЕССОР',
-    'Waves',
-    'Waves',
-    'cla-76.png',
-  ],
-  [
-    'VerbSuite Classics',
-    'Студийные ревербераторы, в том числе Bricasti M7',
-    'effect',
-    7490,
-    '',
-    '',
-    'РЕВЕРБЕРАЦИЯ',
-    'Slate Digital',
-    'Slate Digital',
-    'verbsuite-classics.png',
-  ],
-  [
-    'Virtual Tape Machines',
-    'Studer A827 и A80 RC',
-    'effect',
-    6990,
-    '',
-    '',
-    'ЛЕНТОЧНАЯ ЭМУЛЯЦИЯ',
-    'Slate Digital',
-    'Slate Digital',
-    'virtual-tape-machines.png',
-  ],
-  [
-    'MicroShift',
-    'Eventide H3000 и AMS DMX 15-80s',
-    'effect',
-    5990,
-    '',
-    '',
-    'СТЕРЕО',
-    'Soundtoys',
-    'Soundtoys',
-    'microshift.png',
-  ],
-  [
-    'Crystallizer',
-    'Алгоритм Reverse Shift процессора Eventide H3000',
-    'effect',
-    6990,
-    '',
-    '',
-    'ДИЛЕЙ',
-    'Soundtoys',
-    'Soundtoys',
-    'crystallizer.png',
-  ],
-  [
-    'SuperPlate',
-    'EMT 140, EMT 240, Audicon, Stocktronics RX4000 и EcoPlate III',
-    'effect',
-    7490,
-    '',
-    '',
-    'РЕВЕРБЕРАЦИЯ',
-    'Soundtoys',
-    'Soundtoys',
-    'superplate.png',
-  ],
-  [
-    'Soundtoys Color & Echo',
-    'Аналоговая сатурация и эхо',
-    'bundle',
-    11990,
-    '',
-    '',
-    'НАБОР',
-    '2 плагина',
-    'Soundtoys',
-    null,
-    ['decapitator', 'echoboy'],
-  ],
-  [
-    'Waves Classic Dynamics',
-    'Комплект из CLA-2A и CLA-76',
-    'bundle',
-    7490,
-    '',
-    '',
-    'БАНДЛ',
-    '2 плагина',
-    'Waves',
-    null,
-    ['cla-2a', 'cla-76'],
-  ],
-];
-const PRODUCT_DETAILS = {
-  'korg-minilogue-xd': {
-    alt: 'Чёрный синтезатор Korg minilogue xd показан под углом: впереди белые и чёрные клавиши, на наклонной панели видны ряды регуляторов и переключателей.',
-    url: 'https://www.korg.com/us/products/synthesizers/minilogue_xd/',
-    specs: [
-      ['Звуковой движок', 'Гибридный'],
-      ['Клавиатура', '37 мини-клавиш'],
-      ['Полифония', '4 голоса'],
-      ['Подключение', 'Стереовыходы L/MONO и R, MIDI In/Out, USB, Sync In/Out'],
-    ],
-  },
-  'arturia-minifreak': {
-    alt: 'На передней панели Arturia MiniFreak над мини-клавиатурой расположены ползунки слева, оранжевые кнопки ближе к центру и ряды тёмных регуляторов справа.',
-    url: 'https://www.arturia.com/products/hardware-synths/minifreak/details',
-    specs: [
-      ['Звуковой движок', 'Гибридный'],
-      ['Клавиатура', '37 мини-клавиш с послекасанием'],
-      ['Полифония', '6 голосов'],
-      ['Подключение', 'Стереовыходы, аудиовход, MIDI In/Out/Thru, USB'],
-    ],
-  },
-  'yamaha-reface-cs': {
-    alt: 'Белый Yamaha reface CS показан сверху: над короткой клавиатурой проходит тёмная полоса с ползунками, по краям корпуса расположены решётки динамиков.',
-    url: 'https://au.yamaha.com/en/musical-instruments/keyboards/explore/synth-chronology/modal/Modal-reface-cs.html',
-    specs: [
-      ['Звуковой движок', 'Цифровое аналоговое моделирование'],
-      ['Клавиатура', '37 мини-клавиш'],
-      ['Полифония', '8 голосов'],
-      ['Подключение', 'Стереовыходы L/MONO и R, AUX In, MIDI через адаптер, USB'],
-    ],
-  },
-  'novation-bass-station-ii': {
-    alt: 'Чёрный Novation Bass Station II показан спереди. Над мини-клавиатурой видна тонкая синяя полоса, выше — круглые ручки и кнопки на наклонной панели.',
-    url: 'https://novationmusic.com/products/bass-station-ii',
-    specs: [
-      ['Звуковой движок', 'Аналоговый'],
-      ['Клавиатура', '25 полноразмерных клавиш с послекасанием'],
-      ['Полифония', 'Монофонический режим и парафония'],
-      ['Подключение', 'Монофонический линейный выход, аудиовход, MIDI In/Out, USB'],
-    ],
-  },
-  'roland-juno-x': {
-    alt: 'На Roland JUNO-X ряды ползунков разделены красной и синей разметкой. Под ними тянется клавиатура, а левее клавиш расположены органы управления.',
-    url: 'https://www.roland.com/global/products/juno-x/',
-    specs: [
-      ['Звуковой движок', 'Цифровой ZEN-Core'],
-      ['Клавиатура', '61 клавиша с послекасанием'],
-      ['Полифония', 'Зависит от модели звукового движка'],
-      ['Подключение', 'Стереовыходы, MIDI In/Out, USB, вход для микрофона'],
-    ],
-  },
-  'sequential-take-5': {
-    alt: 'Серый Sequential Take 5 показан спереди. Верхнюю панель занимают ряды круглых ручек, а слева над клавишами видна пара колёс управления.',
-    url: 'https://sequential.com/hybrid-analog/take-5-compact-polysynth/',
-    specs: [
-      ['Звуковой движок', 'Аналоговый тракт с цифровыми эффектами'],
-      ['Клавиатура', '44 полноразмерные клавиши'],
-      ['Полифония', '5 голосов'],
-      ['Подключение', 'Стереовыходы, MIDI In/Out/Thru, USB'],
-    ],
-  },
-  'cla-2a': {
-    alt: 'Светлая панель компрессора Waves CLA-2A стилизована под рэковый прибор: по центру жёлтый стрелочный индикатор, по сторонам две крупные ручки.',
-    prototype: 'Teletronix LA-2A',
-    url: 'https://www.waves.com/plugins/cla-2a-compressor-limiter',
-  },
-  'virtual-buss-compressors': {
-    alt: 'Три тёмных компрессора Slate Digital Virtual Buss Compressors расположены один над другим. У каждого свой ряд ручек и подсвеченные стрелочные индикаторы.',
-    prototype: 'Шинный компрессор SSL 4000 в модели FG-Grey',
-    url: 'https://slatedigital.com/virtual-buss-compressors/',
-  },
-  decapitator: {
-    alt: 'Тёмная панель Soundtoys Decapitator в деревянной рамке: сверху крупный светлый стрелочный индикатор, слева ручка Drive, внизу ряд кнопок выбора стиля.',
-    prototype: 'Ampex 350, Neve 1057 и Thermionic Culture Vulture',
-    url: 'https://store.soundtoys.com/wp-content/uploads/Decapitator-Manual.pdf',
-  },
-  echoboy: {
-    alt: 'На панели Soundtoys EchoBoy зелёная графическая шкала слева, секции с круглыми регуляторами и переключателями в центре и справа, по краям деревянная рамка.',
-    prototype: 'Roland RE-201 Space Echo, Echoplex EP-3 и Ampex ATR-102',
-    url: 'https://store.soundtoys.com/wp-content/uploads/EchoBoy-Manual.pdf',
-  },
-  'valhalla-delay': {
-    alt: 'На чёрной панели Valhalla Delay параметры разбиты на ярко-синие блоки с круглыми ручками. Название плагина и его настройки видны над и под блоками.',
-    prototype: 'Режим Space моделирует Roland RE-201 и RE-301',
-    url: 'https://valhalladsp.com/shop/delay/valhalladelay/',
-  },
-  'cla-76': {
-    alt: 'Два интерфейса Waves CLA-76 расположены друг над другом. Верхний светлый с синей полосой у стрелочного индикатора, нижний чёрный с таким же жёлтым индикатором.',
-    prototype: '1176 в вариантах Blue Stripe и Blackface',
-    url: 'https://www.waves.com/bundles/cla-classic-compressors',
-  },
-  'verbsuite-classics': {
-    alt: 'Тёмная панель Slate Digital VerbSuite Classics расположена на синем фоне. В центре крупная серебристая ручка, вокруг — небольшие регуляторы и кнопки.',
-    prototype: 'Студийные ревербераторы, в том числе Bricasti M7',
-    url: 'https://docs.slatedigital.com/VSC/VerbSuite_Classics.html',
-  },
-  'virtual-tape-machines': {
-    alt: 'На крупном плане Slate Digital Virtual Tape Machines справа выделен фиолетовым кругом переключатель типа магнитофона, слева виден переключатель Bias.',
-    prototype: 'Studer A827 и A80 RC',
-    url: 'https://support.slatedigital.com/hc/en-us/articles/115011299328-Virtual-Tape-Machines',
-  },
-  microshift: {
-    alt: 'На тёмной панели Soundtoys MicroShift три светлые кнопки выбора режима стоят в центре, а ручки настройки расположены по обе стороны.',
-    prototype: 'Eventide H3000 и AMS DMX 15-80s',
-    url: 'https://www.soundtoys.com/product/microshift/',
-  },
-  crystallizer: {
-    alt: 'На тёмной панели Soundtoys Crystallizer в деревянной рамке основной ряд круглых ручек расположен в центре, зелёные индикаторы уровней — справа.',
-    prototype: 'Алгоритм Reverse Shift процессора Eventide H3000',
-    url: 'https://www.soundtoys.com/product/crystallizer/',
-  },
-  superplate: {
-    alt: 'На тёмной панели Soundtoys SuperPlate в деревянной рамке выделена большая круглая шкала с красной разметкой. Справа от неё видны ручки и зелёные индикаторы.',
-    prototype: 'EMT 140, EMT 240, Audicon, Stocktronics RX4000 и EcoPlate III',
-    url: 'https://www.soundtoys.com/product/superplate/',
-  },
-  'soundtoys-color-and-echo': {
-    alt: 'Коллаж Soundtoys Color & Echo показывает две тёмные панели в деревянных рамках: Decapitator со светлым стрелочным индикатором и EchoBoy с зелёной шкалой.',
-  },
-  'waves-classic-dynamics': {
-    alt: 'Коллаж Waves Classic Dynamics объединяет светлый CLA-2A с центральным стрелочным индикатором и две версии CLA-76: светлую с синей полосой и чёрную.',
-  },
-};
-const money = (n) => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+const priceFormatter = new Intl.NumberFormat('ru-RU');
+
+function formatPrice(price) {
+  return priceFormatter.format(price) + ' ₽';
+}
+
+function calculateDiscount(price, discountPercent) {
+  return Math.round(price * discountPercent) / 100;
+}
+
+function calculateFinalPrice(price, discountPercent) {
+  return price - calculateDiscount(price, discountPercent);
+}
+
+function getProductStatus(product) {
+  return product.isAvailable === true ? 'В наличии' : 'Нет в наличии';
+}
+
+function createProductSummary(product) {
+  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+  return `${product.title}: ${formatPrice(finalPrice)}. Статус: ${getProductStatus(product)}.`;
+}
+
+if (document.querySelector('.page-main--home, .page-main--catalog')) {
+  const productSummary = createProductSummary(product);
+  console.log('Файлы data.js и main.js подключены.');
+  console.log(product);
+  console.table(product);
+  console.log('Цена:', formatPrice(product.price));
+  console.log('Размер скидки:', calculateDiscount(product.price, product.discountPercent));
+  console.log('Итоговая цена:', calculateFinalPrice(product.price, product.discountPercent));
+  console.log('Наличие:', getProductStatus(product));
+  console.log('Краткое описание:', productSummary);
+
+  const messageElement = document.querySelector('.js-message');
+  const productOutputElement = document.querySelector('.product-output');
+  if (messageElement && productOutputElement) {
+    messageElement.textContent = 'JavaScript подключён корректно.';
+    productOutputElement.textContent = productSummary;
+  }
+}
+
 let cart = {};
 try {
   cart = JSON.parse(localStorage.getItem('freq-cart') || '{}');
@@ -366,7 +52,7 @@ cart = Object.fromEntries(
   Object.entries(cart).filter(([id, q]) => find(id) && Number.isInteger(q) && q > 0 && q <= 99),
 );
 const total = () => Object.entries(cart).reduce((s, [id, q]) => s + find(id)[3] * q, 0);
-const itemPrice = (product) => (product[3] === 0 ? 'Бесплатно' : money(product[3]));
+const itemPrice = (product) => (product[3] === 0 ? 'Бесплатно' : formatPrice(product[3]));
 const deliveryField = document.querySelector('#delivery-city-field');
 function updateDeliveryField() {
   if (!deliveryField) return;
@@ -405,13 +91,13 @@ function renderCart() {
       .join('') ||
     '<p class="empty-state">Ваша корзина пуста.<br>Выберите аппаратуру или плагины в каталоге.</p>';
   document.querySelector('#cart-items').innerHTML = rows;
-  document.querySelector('#cart-total').textContent = money(total());
+  document.querySelector('#cart-total').textContent = formatPrice(total());
   const checkout = document.querySelector('#checkout');
   checkout.hidden = !count;
   const order = document.querySelector('#order-items');
   if (order)
     order.innerHTML =
-      rows + `<div class="modal__total">Итого <strong>${money(total())}</strong></div>`;
+      rows + `<div class="modal__total">Итого <strong>${formatPrice(total())}</strong></div>`;
 }
 function add(id) {
   if (!find(id)) return;
@@ -503,7 +189,7 @@ if (grid) {
     const maxPrice = Number(price.value);
     const brand = manufacturerOptions.find((option) => option.checked)?.value || '';
     manufacturerLabel.textContent = brand || 'Все производители';
-    document.querySelector('#price-label').textContent = money(maxPrice);
+    document.querySelector('#price-label').textContent = formatPrice(maxPrice);
     matched = cards.filter(
       (card) =>
         (category === 'all' || card.dataset.category === category) &&
@@ -667,7 +353,7 @@ if (productName) {
       art.firstElementChild.setAttribute('aria-label', detail.alt);
       description.nextElementSibling.textContent =
         'Бандл добавляется в корзину одной позицией. По отдельности плагины стоят ' +
-        money(separateTotal) +
+        formatPrice(separateTotal) +
         '.';
       addButton.textContent = 'Добавить бандл в корзину +';
       specs.innerHTML =
@@ -680,7 +366,7 @@ if (productName) {
               '">' +
               plugin[0] +
               '</a><span>' +
-              money(plugin[3]) +
+              formatPrice(plugin[3]) +
               ' по отдельности</span></li>',
           )
           .join('') +
@@ -769,7 +455,7 @@ if (orderForm) {
     success.textContent =
       total() > 0
         ? 'Заявка сформирована на сумму ' +
-          money(total()) +
+          formatPrice(total()) +
           '. Данные никуда не отправлены. Корзина сохранена для дальнейшей проверки.'
         : 'Заявка на консультацию сформирована. Данные никуда не отправлены.';
     success.focus();
