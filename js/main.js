@@ -493,6 +493,7 @@ if (orderForm) {
         formatPrice(receipt.total) +
         '.';
       pendingOrder = undefined;
+      document.dispatchEvent(new Event('freq:order-saved'));
       if (JSON.stringify(Object.fromEntries(new FormData(orderForm))) === JSON.stringify(fields)) {
         orderForm.reset();
       }
@@ -674,126 +675,6 @@ window.addEventListener('storage', (event) => {
   }
 });
 renderFavorites();
-
-const accountDialog = document.querySelector('#account-dialog');
-if (accountDialog) {
-  const form = accountDialog.querySelector('form');
-  const status = form.querySelector('[role="status"]');
-  const submit = form.querySelector('[type="submit"]');
-  const modeToggle = form.querySelector('[data-account-mode]');
-  const login = form.elements.namedItem('login');
-  const email = form.elements.namedItem('email');
-  const password = form.elements.namedItem('password');
-  const emailField = form.querySelector('[data-registration-email]');
-  const profilePanel = accountDialog.querySelector('.account-profile');
-  const description = accountDialog.querySelector('#account-description');
-  const close = accountDialog.querySelector('[data-account-close]');
-  const logout = accountDialog.querySelector('[data-account-logout]');
-  let registering = true;
-  let busy = false;
-
-  function setMode(registration) {
-    registering = registration;
-    emailField.hidden = email.disabled = !registering;
-    password.autocomplete = registering ? 'new-password' : 'current-password';
-    submit.textContent = registering ? 'Зарегистрироваться' : 'Войти';
-    modeToggle.textContent = registering ? 'Уже есть аккаунт? Войти' : 'Создать аккаунт';
-    status.textContent = '';
-    password.value = '';
-  }
-
-  function showProfile(profile) {
-    form.hidden = description.hidden = Boolean(profile);
-    profilePanel.hidden = !profile;
-    form.reset();
-    status.textContent = '';
-    if (profile) {
-      profilePanel.querySelector('[data-profile-login]').textContent = profile.login;
-      profilePanel.querySelector('[data-profile-email]').textContent = profile.email;
-      renderAccountFavorites();
-    }
-  }
-
-  function renderAccountFavorites() {
-    const items = [...favorites].map((id) => {
-      const product = find(id);
-      const entry = document.createElement('li');
-      const link = document.createElement('a');
-      const price = document.createElement('span');
-      link.href = 'product.html?id=' + encodeURIComponent(id);
-      link.textContent = product[0];
-      price.textContent = itemPrice(product);
-      entry.append(link, price);
-      return entry;
-    });
-    accountDialog.querySelector('[data-account-favorites]').replaceChildren(...items);
-    accountDialog.querySelector('[data-account-empty]').hidden = items.length > 0;
-  }
-
-  function setBusy(value) {
-    busy = value;
-    submit.disabled = modeToggle.disabled = logout.disabled = value;
-  }
-
-  document.querySelector('[data-account]').addEventListener('click', async () => {
-    accountDialog.showModal();
-    if (busy) return;
-    setBusy(true);
-    try {
-      const { profile } = await apiRequest('session');
-      showProfile(profile);
-    } catch (error) {
-      showProfile(null);
-      status.textContent = error.message;
-    } finally {
-      setBusy(false);
-    }
-  });
-  close.addEventListener('click', () => accountDialog.close());
-  accountDialog.addEventListener('close', () => {
-    password.value = '';
-  });
-  modeToggle.addEventListener('click', () => {
-    setMode(!registering);
-    login.focus();
-  });
-  logout.addEventListener('click', async () => {
-    setBusy(true);
-    try {
-      await apiRequest('logout', {});
-      showProfile(null);
-      setMode(false);
-      login.focus();
-    } catch (error) {
-      toast(error.message);
-    } finally {
-      setBusy(false);
-    }
-  });
-  window.addEventListener('storage', (event) => {
-    if ((event.key === 'freq-favorites' || event.key === null) && !profilePanel.hidden)
-      renderAccountFavorites();
-  });
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (busy) return;
-    setBusy(true);
-    status.textContent = '';
-    const inputs = { login: login.value.trim(), password: password.value };
-    if (registering) inputs.email = email.value.trim();
-    try {
-      const { profile } = await apiRequest(registering ? 'register' : 'login', inputs);
-      showProfile(profile);
-      if (accountDialog.open) close.focus();
-    } catch (error) {
-      status.textContent = error.message;
-    } finally {
-      password.value = '';
-      setBusy(false);
-    }
-  });
-}
 
 const compareTable = document.querySelector('#compare-table');
 if (compareTable) {

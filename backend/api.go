@@ -22,10 +22,11 @@ import (
 var catalogJSON []byte
 
 type product struct {
-	ID       string `json:"id"`
-	Title    string `json:"title"`
-	Category string `json:"category"`
-	Price    int    `json:"price"`
+	ID       string   `json:"id"`
+	Title    string   `json:"title"`
+	Category string   `json:"category"`
+	Price    int      `json:"price"`
+	Items    []string `json:"items,omitempty"`
 }
 
 type API struct {
@@ -46,7 +47,11 @@ func New(databasePath string) (*API, error) {
 	for _, item := range catalog {
 		products[item.ID] = item
 	}
-	return &API{store: store, products: products}, nil
+	api := &API{store: store, products: products}
+	if err := api.updatePriceHistory(); err != nil {
+		return nil, err
+	}
+	return api, nil
 }
 
 func (a *API) Register(mux *http.ServeMux) {
@@ -59,6 +64,9 @@ func (a *API) Register(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/login", a.login)
 	mux.HandleFunc("POST /api/logout", a.logout)
 	mux.HandleFunc("POST /api/orders", a.createOrder)
+	mux.HandleFunc("GET /api/account", a.getAccount)
+	mux.HandleFunc("POST /api/account/notifications/read", a.readNotifications)
+	mux.HandleFunc("POST /api/account/preferences", a.savePreferences)
 }
 
 func respond(w http.ResponseWriter, status int, value any) {

@@ -59,6 +59,21 @@ func TestStorefrontAPI(t *testing.T) {
 	if !bytes.Contains(session.Body.Bytes(), []byte(input.Email)) {
 		t.Fatal("signed-in profile is missing")
 	}
+	dashboard := func(cookie *http.Cookie) accountView {
+		t.Helper()
+		result := request("GET", "/api/account", nil, cookie, 200)
+		var view accountView
+		if err := json.Unmarshal(result.Body.Bytes(), &view); err != nil {
+			t.Fatal(err)
+		}
+		return view
+	}
+	if view := dashboard(cookie); len(view.Notifications) != 2 || !view.OffersEnabled {
+		t.Fatal("the two actual bundle deals are missing")
+	}
+	if dashboard(nil).Profile.Login != "" {
+		t.Fatal("the dashboard leaks profile data to a guest")
+	}
 
 	basket := orderInput{
 		RequestID: "01234567-89ab-4cde-8123-456789abcdef",
@@ -74,6 +89,16 @@ func TestStorefrontAPI(t *testing.T) {
 	}
 	if confirmation.ID == "" || confirmation.Total != 173980 {
 		t.Fatalf("invalid receipt: %+v", confirmation)
+	}
+	view := dashboard(cookie)
+	if len(view.Orders) != 1 || len(view.Notifications) != 3 || view.Notifications[0].OrderID != confirmation.ID {
+		t.Fatal("new order is missing from the dashboard or the notification list")
+	}
+	request("POST", "/api/account/notifications/read", map[string]string{"id": "all"}, cookie, 200)
+	for _, item := range dashboard(cookie).Notifications {
+		if !item.Read {
+			t.Fatal("mark all as read failed")
+		}
 	}
 	retry := request("POST", "/api/orders", basket, cookie, 200)
 	if !bytes.Equal(rec.Body.Bytes(), retry.Body.Bytes()) {
@@ -95,7 +120,32 @@ func TestStorefrontAPI(t *testing.T) {
 	}
 	mux = http.NewServeMux()
 	reopened.Register(mux)
-	request("POST", "/api/login", input, nil, 200)
+	relogin := request("POST", "/api/login", input, nil, 200)
+	cookie = relogin.Result().Cookies()[0]
+	if view := dashboard(cookie); len(view.Notifications) != 3 || !view.Notifications[0].Read {
+		t.Fatal("read state did not survive restart")
+	}
+	request("POST", "/api/account/preferences", map[string]bool{"offersEnabled": false}, cookie, 200)
+	if view := dashboard(cookie); view.OffersEnabled || len(view.Notifications) != 1 {
+		t.Fatal("order notifications must remain visible with offers turned off")
+	}
+	request("POST", "/api/account/preferences", map[string]bool{"offersEnabled": true}, cookie, 200)
+	item := reopened.products["korg-minilogue-xd"]
+	item.Price -= 1000
+	reopened.products[item.ID] = item
+	if err := reopened.updatePriceHistory(); err != nil {
+		t.Fatal(err)
+	}
+	view = dashboard(cookie)
+	var foundDrop bool
+	for _, notice := range view.Notifications {
+		if notice.ProductID == item.ID && !notice.Read && *notice.Price == item.Price {
+			foundDrop = true
+		}
+	}
+	if !foundDrop {
+		t.Fatal("a genuine price drop did not generate a new unread notification")
+	}
 	if len(reopened.store.db.Orders) != 1 {
 		t.Fatal("order was not persisted exactly once")
 	}

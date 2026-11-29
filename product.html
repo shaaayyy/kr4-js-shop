@@ -31,7 +31,8 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/data.js" defer></script>
-    <script src="js/main.js?v=go-backend" defer></script>
+    <script src="js/main.js?v=account-dashboard" defer></script>
+    <script src="js/account.js" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -62,7 +63,14 @@
               aria-controls="account-dialog"
             >
               <span class="account-button__icon" aria-hidden="true"></span
-              ><span class="account-button__label">Личный кабинет</span></button
+              ><span class="account-button__label">Личный кабинет</span
+              ><span
+                class="account-count account-count--header"
+                data-header-unread
+                aria-hidden="true"
+                hidden
+              ></span
+              ><span class="sr-only" data-header-announcement></span></button
             ><button
               class="cart-button"
               type="button"
@@ -318,17 +326,126 @@
         <button class="text-link" type="button" data-account-mode>Уже есть аккаунт? Войти</button>
         <p class="account-form__status" role="status"></p>
       </form>
-      <section class="account-profile" hidden aria-labelledby="account-favorites-title">
+      <section class="account-profile" hidden aria-label="Кабинет покупателя">
         <div class="account-profile__header">
-          <div>
-            <strong data-profile-login></strong>
-            <p data-profile-email></p>
+          <div class="account-identity">
+            <span class="account-avatar" data-profile-avatar aria-hidden="true"></span>
+            <div>
+              <strong data-profile-login></strong>
+              <p data-profile-email></p>
+            </div>
           </div>
           <button class="button button--outline" type="button" data-account-logout>Выйти</button>
         </div>
-        <h3 id="account-favorites-title">Избранное</h3>
-        <p data-account-empty>В избранном пока нет товаров.</p>
-        <ul class="account-favorites" data-account-favorites></ul>
+        <div class="account-tabs" role="tablist" aria-label="Разделы личного кабинета">
+          <button
+            id="account-tab-overview"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="account-overview"
+          >
+            Обзор
+          </button>
+          <button
+            id="account-tab-orders"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="account-orders"
+            tabindex="-1"
+          >
+            Заявки
+          </button>
+          <button
+            id="account-tab-favorites"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="account-favorites"
+            tabindex="-1"
+          >
+            Избранное
+          </button>
+          <button
+            id="account-tab-notifications"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="account-notifications"
+            tabindex="-1"
+          >
+            Уведомления <span class="account-count" data-tab-unread hidden></span>
+          </button>
+        </div>
+        <div
+          class="account-panel"
+          id="account-overview"
+          role="tabpanel"
+          aria-labelledby="account-tab-overview"
+          tabindex="0"
+        >
+          <div class="account-metrics">
+            <button type="button" data-account-jump="orders">
+              <strong data-order-count>0</strong><span>Заявки</span>
+            </button>
+            <button type="button" data-account-jump="favorites">
+              <strong data-favorite-count>0</strong><span>Избранное</span>
+            </button>
+            <button type="button" data-account-jump="notifications">
+              <strong data-unread-count>0</strong><span>Непрочитанные</span>
+            </button>
+          </div>
+          <p class="muted" data-account-recent></p>
+          <a class="text-link" href="catalog.html">Перейти в каталог</a>
+        </div>
+        <div
+          class="account-panel"
+          id="account-orders"
+          role="tabpanel"
+          aria-labelledby="account-tab-orders"
+          tabindex="0"
+          hidden
+        >
+          <h3>История заявок</h3>
+          <p class="muted" data-account-orders-empty>
+            Пока нет заявок. Новые заявки, оформленные после входа, появятся здесь.
+          </p>
+          <ul class="account-records" data-account-orders></ul>
+        </div>
+        <div
+          class="account-panel"
+          id="account-favorites"
+          role="tabpanel"
+          aria-labelledby="account-tab-favorites"
+          tabindex="0"
+          hidden
+        >
+          <h3>Избранное</h3>
+          <p class="muted">Товары, сохранённые в этом браузере.</p>
+          <p data-account-empty>В избранном пока нет товаров.</p>
+          <ul class="account-favorites" data-account-favorites></ul>
+        </div>
+        <div
+          class="account-panel"
+          id="account-notifications"
+          role="tabpanel"
+          aria-labelledby="account-tab-notifications"
+          tabindex="0"
+          hidden
+        >
+          <div class="account-panel__heading">
+            <h3>Уведомления</h3>
+            <button class="text-link" type="button" data-read-all>Прочитать все</button>
+          </div>
+          <label class="account-preference">
+            <input type="checkbox" data-offer-preference checked />
+            <span>Сообщать о скидках и выгодных комплектах</span>
+          </label>
+          <p class="muted" data-notifications-empty>Новых сообщений пока нет.</p>
+          <ul class="account-records" data-account-notifications></ul>
+        </div>
+        <p class="account-form__status" data-dashboard-status role="status"></p>
       </section>
     </dialog>
     <dialog class="modal" id="cart-dialog" aria-labelledby="cart-title">

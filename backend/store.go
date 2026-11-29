@@ -15,9 +15,11 @@ type profile struct {
 }
 
 type account struct {
-	Profile profile `json:"profile"`
-	Salt    []byte  `json:"salt"`
-	Hash    []byte  `json:"hash"`
+	Profile           profile         `json:"profile"`
+	Salt              []byte          `json:"salt"`
+	Hash              []byte          `json:"hash"`
+	HideOffers        bool            `json:"hideOffers,omitempty"`
+	ReadNotifications map[string]bool `json:"readNotifications,omitempty"`
 }
 
 type session struct {
@@ -26,8 +28,10 @@ type session struct {
 }
 
 type database struct {
-	Accounts map[string]account `json:"accounts"`
-	Orders   map[string]order   `json:"orders"`
+	Accounts   map[string]account   `json:"accounts"`
+	Orders     map[string]order     `json:"orders"`
+	Prices     map[string]int       `json:"prices,omitempty"`
+	PriceDrops map[string]priceDrop `json:"priceDrops,omitempty"`
 }
 
 type store struct {
