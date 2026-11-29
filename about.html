@@ -31,7 +31,8 @@
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
-    <script src="js/main.js?v=descriptive-alt" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js?v=go-backend" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -364,7 +365,7 @@
           ×
         </button>
       </div>
-      <p id="account-description">Регистрация и вход доступны в этом браузере.</p>
+      <p id="account-description">Войдите или создайте аккаунт на сервере магазина.</p>
       <form class="account-form" method="dialog">
         <label for="account-login">Логин</label>
         <input id="account-login" name="login" autocomplete="username" maxlength="60" required />
@@ -390,6 +391,7 @@
           required
         />
         <button class="button" type="submit">Зарегистрироваться</button>
+        <button class="text-link" type="button" data-account-mode>Уже есть аккаунт? Войти</button>
         <p class="account-form__status" role="status"></p>
       </form>
       <section class="account-profile" hidden aria-labelledby="account-favorites-title">

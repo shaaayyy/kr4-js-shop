@@ -1,0 +1,181 @@
+[
+  {
+    "id": "korg-minilogue-xd",
+    "title": "Korg minilogue xd",
+    "description": "Гибридный синтезатор с аналоговым трактом и цифровым Multi Engine",
+    "category": "hardware",
+    "price": 86990,
+    "brand": "Korg",
+    "image": "korg-minilogue-xd.jpg"
+  },
+  {
+    "id": "arturia-minifreak",
+    "title": "Arturia MiniFreak",
+    "description": "Цифровые генераторы, аналоговые фильтры и секвенсор",
+    "category": "hardware",
+    "price": 79990,
+    "brand": "Arturia",
+    "image": "arturia-minifreak.png"
+  },
+  {
+    "id": "yamaha-reface-cs",
+    "title": "Yamaha reface CS",
+    "description": "Компактный синтезатор с аналоговым моделированием и встроенными динамиками",
+    "category": "hardware",
+    "price": 56990,
+    "brand": "Yamaha",
+    "image": "yamaha-reface-cs.webp"
+  },
+  {
+    "id": "novation-bass-station-ii",
+    "title": "Novation Bass Station II",
+    "description": "Аналоговый синтезатор для баса и лидов с арпеджиатором",
+    "category": "hardware",
+    "price": 62990,
+    "brand": "Novation",
+    "image": "novation-bass-station-ii.webp"
+  },
+  {
+    "id": "roland-juno-x",
+    "title": "Roland JUNO-X",
+    "description": "Полифонический синтезатор ZEN-Core с моделями JUNO-60 и JUNO-106",
+    "category": "hardware",
+    "price": 234990,
+    "brand": "Roland",
+    "image": "roland-juno-x.jpg"
+  },
+  {
+    "id": "sequential-take-5",
+    "title": "Sequential Take 5",
+    "description": "Пятиголосный синтезатор с аналоговыми генераторами и фильтром",
+    "category": "hardware",
+    "price": 174990,
+    "brand": "Sequential",
+    "image": "sequential-take-5.png"
+  },
+  {
+    "id": "cla-2a",
+    "title": "CLA-2A",
+    "description": "Teletronix LA-2A",
+    "category": "effect",
+    "price": 4490,
+    "brand": "Waves",
+    "image": "cla-2a.png"
+  },
+  {
+    "id": "virtual-buss-compressors",
+    "title": "Virtual Buss Compressors",
+    "description": "Шинный компрессор SSL 4000 в модели FG-Grey",
+    "category": "effect",
+    "price": 0,
+    "brand": "Slate Digital",
+    "image": "virtual-buss-compressors.jpg"
+  },
+  {
+    "id": "decapitator",
+    "title": "Decapitator",
+    "description": "Ampex 350, Neve 1057 и Thermionic Culture Vulture",
+    "category": "effect",
+    "price": 6990,
+    "brand": "Soundtoys",
+    "image": "decapitator.png"
+  },
+  {
+    "id": "echoboy",
+    "title": "EchoBoy",
+    "description": "Roland RE-201 Space Echo, Echoplex EP-3 и Ampex ATR-102",
+    "category": "effect",
+    "price": 6990,
+    "brand": "Soundtoys",
+    "image": "echoboy.png"
+  },
+  {
+    "id": "valhalla-delay",
+    "title": "Valhalla Delay",
+    "description": "Режим Space моделирует Roland RE-201 и RE-301",
+    "category": "effect",
+    "price": 4990,
+    "brand": "Valhalla DSP",
+    "image": "valhalla-delay.jpg"
+  },
+  {
+    "id": "cla-76",
+    "title": "CLA-76",
+    "description": "1176 в вариантах Blue Stripe и Blackface",
+    "category": "effect",
+    "price": 4490,
+    "brand": "Waves",
+    "image": "cla-76.png"
+  },
+  {
+    "id": "verbsuite-classics",
+    "title": "VerbSuite Classics",
+    "description": "Студийные ревербераторы, в том числе Bricasti M7",
+    "category": "effect",
+    "price": 7490,
+    "brand": "Slate Digital",
+    "image": "verbsuite-classics.png"
+  },
+  {
+    "id": "virtual-tape-machines",
+    "title": "Virtual Tape Machines",
+    "description": "Studer A827 и A80 RC",
+    "category": "effect",
+    "price": 6990,
+    "brand": "Slate Digital",
+    "image": "virtual-tape-machines.png"
+  },
+  {
+    "id": "microshift",
+    "title": "MicroShift",
+    "description": "Eventide H3000 и AMS DMX 15-80s",
+    "category": "effect",
+    "price": 5990,
+    "brand": "Soundtoys",
+    "image": "microshift.png"
+  },
+  {
+    "id": "crystallizer",
+    "title": "Crystallizer",
+    "description": "Алгоритм Reverse Shift процессора Eventide H3000",
+    "category": "effect",
+    "price": 6990,
+    "brand": "Soundtoys",
+    "image": "crystallizer.png"
+  },
+  {
+    "id": "superplate",
+    "title": "SuperPlate",
+    "description": "EMT 140, EMT 240, Audicon, Stocktronics RX4000 и EcoPlate III",
+    "category": "effect",
+    "price": 7490,
+    "brand": "Soundtoys",
+    "image": "superplate.png"
+  },
+  {
+    "id": "soundtoys-color-and-echo",
+    "title": "Soundtoys Color & Echo",
+    "description": "Аналоговая сатурация и эхо",
+    "category": "bundle",
+    "price": 11990,
+    "brand": "Soundtoys",
+    "image": null,
+    "items": [
+      "decapitator",
+      "echoboy"
+    ]
+  },
+  {
+    "id": "waves-classic-dynamics",
+    "title": "Waves Classic Dynamics",
+    "description": "Комплект из CLA-2A и CLA-76",
+    "category": "bundle",
+    "price": 7490,
+    "brand": "Waves",
+    "image": null,
+    "items": [
+      "cla-2a",
+      "cla-76"
+    ]
+  }
+]
