@@ -2467,3 +2467,9 @@ main:focus-visible {
   color: var(--muted);
   font-size: 13px;
 }
+
+.form-success--error {
+  color: #f1b1bb;
+  background: #35242c;
+  border-color: #ad6674;
+}

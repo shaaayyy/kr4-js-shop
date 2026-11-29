@@ -410,6 +410,28 @@ if (productName) {
     specs.setAttribute('aria-labelledby', 'specs-title');
   }
 }
+async function apiRequest(endpoint, payload) {
+  let response;
+  try {
+    response = await fetch(new URL('api/' + endpoint, document.baseURI), {
+      ...(payload && {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }),
+      credentials: 'same-origin',
+    });
+  } catch {
+    throw new Error('Не удалось связаться с Go-сервером.');
+  }
+  if (!response.headers.get('Content-Type')?.includes('application/json')) {
+    throw new Error('Запустите магазин через Go-сервер.');
+  }
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Сервер вернул ошибку.');
+  return result;
+}
+
 const orderForm = document.querySelector('#order-form');
 if (orderForm) {
   const success = document.querySelector('#form-success');
@@ -449,17 +471,39 @@ if (orderForm) {
     field.removeAttribute('aria-invalid');
     field.removeAttribute('aria-describedby');
   });
-  orderForm.addEventListener('submit', (event) => {
+  const submitOrder = orderForm.querySelector('[type="submit"]');
+  let pendingOrder;
+  orderForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    success.hidden = false;
-    success.textContent =
-      total() > 0
-        ? 'Заявка сформирована на сумму ' +
-          formatPrice(total()) +
-          '. Данные никуда не отправлены. Корзина сохранена для дальнейшей проверки.'
-        : 'Заявка на консультацию сформирована. Данные никуда не отправлены.';
-    success.focus();
-    orderForm.reset();
+    if (submitOrder.disabled) return;
+    const fields = Object.fromEntries(new FormData(orderForm));
+    const items = Object.entries(cart).map(([productId, quantity]) => ({ productId, quantity }));
+    const payload = { ...fields, items };
+    const content = JSON.stringify(payload);
+    submitOrder.disabled = true;
+    success.hidden = true;
+    try {
+      if (pendingOrder?.content !== content) pendingOrder = { content, id: crypto.randomUUID() };
+      const receipt = await apiRequest('orders', { ...payload, requestId: pendingOrder.id });
+      success.classList.remove('form-success--error');
+      success.textContent =
+        'Заявка № ' +
+        receipt.id +
+        ' сохранена. Сумма товаров — ' +
+        formatPrice(receipt.total) +
+        '.';
+      pendingOrder = undefined;
+      if (JSON.stringify(Object.fromEntries(new FormData(orderForm))) === JSON.stringify(fields)) {
+        orderForm.reset();
+      }
+    } catch (error) {
+      success.classList.add('form-success--error');
+      success.textContent = error.message;
+    } finally {
+      submitOrder.disabled = false;
+      success.hidden = false;
+      success.focus();
+    }
   });
 }
 renderCart();
@@ -495,7 +539,7 @@ const supportInput = supportForm.elements.question;
 const supportAnswers = [
   [
     /достав|город|налич|комплектац|гаранти/i,
-    'Добавьте оборудование в корзину и укажите город в форме заявки. Сайт рассчитывает стоимость товаров. Оплата, отправка заявки и расчёт доставки на сайте недоступны.',
+    'Добавьте оборудование в корзину и укажите город в форме заявки. Сайт рассчитывает стоимость товаров. Заявка сохраняется на сервере магазина. Оплата и расчёт доставки на сайте недоступны.',
   ],
   [
     /синтезатор|клавиш|полифони|midi|аудиоинтерфейс|подключ/i,
@@ -503,7 +547,7 @@ const supportAnswers = [
   ],
   [
     /лиценз|цен[ауы]|оплат|покуп|заяв|заказ|купить/i,
-    'Заявку можно сформировать на странице «Оформить заявку». Форма работает в браузере. Оплата и выдача лицензий на сайте недоступны.',
+    'Заявку можно сформировать на странице «Оформить заявку». Заявка сохраняется на сервере магазина. Оплата и выдача лицензий на сайте недоступны.',
   ],
   [
     /корзин|удали|количеств|добав/i,
@@ -632,73 +676,41 @@ window.addEventListener('storage', (event) => {
 renderFavorites();
 
 const accountDialog = document.querySelector('#account-dialog');
-if (accountDialog?.querySelector('#account-password')) {
+if (accountDialog) {
   const form = accountDialog.querySelector('form');
   const status = form.querySelector('[role="status"]');
-  const submit = form.querySelector('button[type="submit"]');
+  const submit = form.querySelector('[type="submit"]');
+  const modeToggle = form.querySelector('[data-account-mode]');
   const login = form.elements.namedItem('login');
   const email = form.elements.namedItem('email');
   const password = form.elements.namedItem('password');
   const emailField = form.querySelector('[data-registration-email]');
   const profilePanel = accountDialog.querySelector('.account-profile');
   const description = accountDialog.querySelector('#account-description');
-  const accountKey = 'freq-account';
-  const sessionKey = 'freq-account-session';
-  let submitting = false;
+  const close = accountDialog.querySelector('[data-account-close]');
+  const logout = accountDialog.querySelector('[data-account-logout]');
+  let registering = true;
+  let busy = false;
 
-  function readAccount() {
-    return JSON.parse(localStorage.getItem(accountKey));
+  function setMode(registration) {
+    registering = registration;
+    emailField.hidden = email.disabled = !registering;
+    password.autocomplete = registering ? 'new-password' : 'current-password';
+    submit.textContent = registering ? 'Зарегистрироваться' : 'Войти';
+    modeToggle.textContent = registering ? 'Уже есть аккаунт? Войти' : 'Создать аккаунт';
+    status.textContent = '';
+    password.value = '';
   }
 
-  async function passwordVerifier(value, salt) {
-    const material = await crypto.subtle.importKey(
-      'raw',
-      new TextEncoder().encode(value),
-      'PBKDF2',
-      false,
-      ['deriveBits'],
-    );
-    const bits = await crypto.subtle.deriveBits(
-      { name: 'PBKDF2', hash: 'SHA-256', salt: Uint8Array.from(salt), iterations: 600000 },
-      material,
-      256,
-    );
-    return Array.from(new Uint8Array(bits), (byte) => byte.toString(16).padStart(2, '0')).join('');
-  }
-
-  function showAccount() {
-    const account = readAccount();
-    const accountId = account?.salt.join(',');
-    let session = localStorage.getItem(sessionKey);
-    if (session === null && accountId && sessionStorage.getItem(sessionKey) === accountId) {
-      localStorage.setItem(sessionKey, accountId);
-      session = accountId;
-    }
-    const signedIn = Boolean(accountId && session === accountId);
-    form.hidden = signedIn;
-    profilePanel.hidden = !signedIn;
-    description.hidden = signedIn;
+  function showProfile(profile) {
+    form.hidden = description.hidden = Boolean(profile);
+    profilePanel.hidden = !profile;
     form.reset();
     status.textContent = '';
-
-    if (signedIn) {
-      profilePanel.querySelector('[data-profile-login]').textContent = account.login;
-      profilePanel.querySelector('[data-profile-email]').textContent = account.email;
+    if (profile) {
+      profilePanel.querySelector('[data-profile-login]').textContent = profile.login;
+      profilePanel.querySelector('[data-profile-email]').textContent = profile.email;
       renderAccountFavorites();
-      return;
-    }
-
-    emailField.hidden = Boolean(account);
-    email.disabled = Boolean(account);
-    login.value = account?.login ?? '';
-    password.autocomplete = account ? 'current-password' : 'new-password';
-    submit.textContent = account ? 'Войти' : 'Зарегистрироваться';
-    submit.disabled = submitting;
-    if (!account) {
-      try {
-        const previous = JSON.parse(localStorage.getItem('freq-profile'));
-        if (typeof previous?.email === 'string') email.value = previous.email;
-      } catch {}
     }
   }
 
@@ -718,87 +730,67 @@ if (accountDialog?.querySelector('#account-password')) {
     accountDialog.querySelector('[data-account-empty]').hidden = items.length > 0;
   }
 
-  const close = accountDialog.querySelector('[data-account-close]');
-  document.querySelector('[data-account]').addEventListener('click', () => {
-    try {
-      showAccount();
-    } catch {
-      status.textContent = 'Хранилище браузера недоступно.';
-      submit.disabled = true;
-    }
+  function setBusy(value) {
+    busy = value;
+    submit.disabled = modeToggle.disabled = logout.disabled = value;
+  }
+
+  document.querySelector('[data-account]').addEventListener('click', async () => {
     accountDialog.showModal();
+    if (busy) return;
+    setBusy(true);
+    try {
+      const { profile } = await apiRequest('session');
+      showProfile(profile);
+    } catch (error) {
+      showProfile(null);
+      status.textContent = error.message;
+    } finally {
+      setBusy(false);
+    }
   });
   close.addEventListener('click', () => accountDialog.close());
   accountDialog.addEventListener('close', () => {
     password.value = '';
   });
-  accountDialog.querySelector('[data-account-logout]').addEventListener('click', () => {
-    // An explicit sign-out also invalidates sessions from the earlier tab-only version.
-    localStorage.setItem(sessionKey, '');
-    sessionStorage.removeItem(sessionKey);
-    showAccount();
+  modeToggle.addEventListener('click', () => {
+    setMode(!registering);
     login.focus();
   });
-  window.addEventListener('storage', (event) => {
-    if (event.key === sessionKey && accountDialog.open) {
-      const wasSignedIn = !profilePanel.hidden;
-      showAccount();
-      if (wasSignedIn && profilePanel.hidden) login.focus();
+  logout.addEventListener('click', async () => {
+    setBusy(true);
+    try {
+      await apiRequest('logout', {});
+      showProfile(null);
+      setMode(false);
+      login.focus();
+    } catch (error) {
+      toast(error.message);
+    } finally {
+      setBusy(false);
     }
+  });
+  window.addEventListener('storage', (event) => {
     if ((event.key === 'freq-favorites' || event.key === null) && !profilePanel.hidden)
       renderAccountFavorites();
   });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (submitting) return;
-
-    const enteredLogin = login.value.trim();
-    if (!enteredLogin) {
-      status.textContent = 'Введите логин.';
-      login.focus();
-      return;
-    }
-    const enteredEmail = email.value.trim();
-    const enteredPassword = password.value;
-    const registering = !email.disabled;
-    submitting = true;
-    submit.disabled = true;
+    if (busy) return;
+    setBusy(true);
     status.textContent = '';
+    const inputs = { login: login.value.trim(), password: password.value };
+    if (registering) inputs.email = email.value.trim();
     try {
-      const existing = readAccount();
-      if (registering) {
-        const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)));
-        const verifier = await passwordVerifier(enteredPassword, salt);
-        if (readAccount()) {
-          showAccount();
-          status.textContent = 'Профиль уже зарегистрирован. Войдите с вашим паролем.';
-          return;
-        }
-        localStorage.setItem(
-          accountKey,
-          JSON.stringify({ login: enteredLogin, email: enteredEmail, salt, verifier }),
-        );
-        localStorage.setItem(sessionKey, salt.join(','));
-      } else {
-        if (
-          !existing ||
-          enteredLogin !== existing.login ||
-          (await passwordVerifier(enteredPassword, existing.salt)) !== existing.verifier
-        ) {
-          status.textContent = 'Проверьте логин и пароль.';
-          return;
-        }
-        localStorage.setItem(sessionKey, existing.salt.join(','));
-      }
-      showAccount();
+      const { profile } = await apiRequest(registering ? 'register' : 'login', inputs);
+      showProfile(profile);
       if (accountDialog.open) close.focus();
-    } catch {
-      status.textContent = 'Не удалось открыть профиль. Проверьте доступ к хранилищу браузера.';
+    } catch (error) {
+      status.textContent = error.message;
     } finally {
       password.value = '';
-      submitting = false;
-      submit.disabled = false;
+      setBusy(false);
     }
   });
 }
