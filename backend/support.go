@@ -161,7 +161,7 @@ func (a *API) answerSupport(question string) supportReply {
 	case mentions("оператор", "человек", "позвон", "телефон", "связаться", "адрес", "часы работ", "телеграм", "telegram", "почт", "контакт"):
 		return supportReply{"Телефон, почта, соцсети и часы работы указаны в разделе «Контакты». Сообщения из этого чата не передаются сотрудникам автоматически.", []supportLink{supportContacts}}
 	case mentions("налич", "достав", "гаранти", "возврат", "оплат", "статус зак", "где мой"):
-		return supportReply{"Наличие, доставку, оплату и гарантию уточните у магазина. Номер уже оформленной заявки можно найти в личном кабинете.", []supportLink{supportContacts}}
+		return supportReply{"Наличие, доставку, оплату и гарантию уточните у магазина. Номер уже оформленного заказа можно найти в личном кабинете.", []supportLink{supportContacts}}
 	case mentions("скид", "акци", "выгод", "снижен", "распродаж"):
 		offers := a.offers()
 		if len(offers) == 0 {
@@ -179,7 +179,7 @@ func (a *API) answerSupport(question string) supportReply {
 	case mentions("fl studio", "фл студ", "vst", "установ", "совмест", "macos", "windows"):
 		return supportReply{"Для плагинов проверьте формат VST3 и системные требования у производителя. В FL Studio откройте Options → Manage plugins → Find installed plugins, чтобы найти установленный плагин.", []supportLink{supportCatalog}}
 	case mentions("корзин", "оформ", "заявк", "заказ"):
-		return supportReply{"Нажмите «В корзину» на карточке товара и заполните форму оформления. Номер сохранённой заявки доступен в личном кабинете, если вы оформили её после входа.", []supportLink{{Label: "Перейти к оформлению", URL: "order.html"}}}
+		return supportReply{"Нажмите «В корзину» на карточке товара и заполните форму оформления. Номер сохранённого заказа доступен в личном кабинете, если вы оформили его после входа.", []supportLink{{Label: "Перейти к оформлению", URL: "order.html"}}}
 	}
 
 	items := make([]product, 0, len(a.products))

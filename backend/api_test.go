@@ -82,6 +82,8 @@ func TestStorefrontAPI(t *testing.T) {
 	}
 	request("POST", "/api/orders", basket, cookie, 400)
 	basket.City = "Москва"
+	request("POST", "/api/orders", basket, cookie, 400)
+	basket.Address = "ул. Тестовая, д. 1"
 	rec := request("POST", "/api/orders", basket, cookie, 201)
 	var confirmation receipt
 	if err := json.Unmarshal(rec.Body.Bytes(), &confirmation); err != nil {

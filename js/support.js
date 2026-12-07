@@ -96,6 +96,7 @@
     } catch (error) {
       if (requestRevision !== revision) return;
       updateStatus(error.message, true);
+      toast(error.message, 'error');
     } finally {
       if (requestRevision === revision) setBusy(false);
     }
@@ -139,6 +140,7 @@
       if (requestRevision !== revision) return;
       render(lastView);
       updateStatus(error.message, true);
+      toast(error.message, 'error');
     } finally {
       if (requestRevision === revision) setBusy(false);
     }

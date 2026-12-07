@@ -11,6 +11,13 @@ let favorites = new Set();
   const table = document.querySelector('#compare-table');
   const wrapper = document.querySelector('#compare-table-wrap');
   const limit = 3;
+  const query = new URLSearchParams(location.search);
+  const isShared = Boolean(table && query.has('compare'));
+  const sharedIDs = isShared
+    ? [...new Set((query.get('compare') || '').split(',').filter(find))].slice(0, limit)
+    : [];
+  const shareButton = document.querySelector('#compare-share');
+  const shareFallback = document.querySelector('#compare-share-link');
   const cards = new Map(
     [...(grid?.children || [])].map((card) => [slug(card.dataset.name), card]),
   );
@@ -65,10 +72,52 @@ let favorites = new Set();
     if (state) favoriteStatus.textContent = 'Сохранено товаров: ' + ids.length;
   }
 
+  // A shared link stays usable on the static site. It contains only public catalog IDs.
+  function sharedComparison() {
+    const products = sharedIDs.map((id) => {
+      const item = find(id);
+      return {
+        id,
+        title: item[0],
+        description: item[1],
+        category: item[2],
+        price: item[3],
+        type: item[6],
+        brand: item[8],
+        image: item[9],
+      };
+    });
+    const spec = (label) => (item) =>
+      PRODUCT_DETAILS[item.id]?.specs?.find(([key]) => key === label)?.[1];
+    const fields = [
+      ['Цена', (item) => formatPrice(item.price)],
+      ['Производитель', (item) => item.brand],
+      ['Тип', (item) => item.type],
+      ['Назначение', (item) => item.description],
+      ['Клавиатура', spec('Клавиатура')],
+      ['Полифония', spec('Полифония')],
+      ['Звуковой движок', spec('Звуковой движок')],
+      ['Подключение', spec('Подключение')],
+      ['Аппаратный прототип', (item) => PRODUCT_DETAILS[item.id]?.prototype],
+    ];
+    const rows = fields.flatMap(([label, value]) => {
+      const values = products.map(value);
+      if (!values.some(Boolean)) return [];
+      return [{ label, values: values.map((entry) => entry || '—'), different: new Set(values.map((entry) => entry || '—')).size > 1 }];
+    });
+    return { comparison: sharedIDs, products, rows };
+  }
+
+  const sharedView = isShared ? sharedComparison() : null;
+
+  let previousComparison = '';
+
   function renderComparison() {
-    const selected = state?.comparison || [];
+    const view = sharedView || state;
+    const selected = view?.comparison || [];
     document.querySelectorAll('[data-compare]').forEach((button) => {
       const active = selected.includes(button.dataset.compare);
+      button.hidden = isShared;
       button.setAttribute('aria-pressed', String(active));
       button.textContent = active ? '✓ В сравнении' : 'Сравнить';
     });
@@ -76,15 +125,21 @@ let favorites = new Set();
     const size = selected.length;
     const differences = document.querySelector('#compare-differences');
     const onlyDifferent = size >= 2 && differences.checked;
-    const rows = (state?.rows || []).filter((row) => !onlyDifferent || row.different);
+    const rows = (view?.rows || []).filter((row) => !onlyDifferent || row.different);
     document.querySelector('#compare-jump').hidden = size === 0;
-    document.querySelector('#compare-clear').hidden = size === 0;
+    document.querySelector('#compare-clear').hidden = isShared || size === 0;
+    document.querySelector('#compare-personal').hidden = !isShared;
+    shareButton.hidden = size < 2;
+    if (previousComparison !== selected.join(',')) shareFallback.hidden = true;
+    previousComparison = selected.join(',');
     document.querySelector('#compare-count').textContent = '(' + size + '/' + limit + ')';
     document.querySelector('#compare-status').textContent = 'В сравнении: ' + size;
     document.querySelector('#compare-differences-label').hidden = size < 2;
     document.querySelector('#compare-note').hidden = !(onlyDifferent && rows.length === 0);
     document.querySelector('#compare-hint').textContent = size
-      ? 'Выбрано ' + size + ' из ' + limit + '. На узком экране таблицу можно прокрутить вправо.'
+      ? (isShared ? 'Сравнение по ссылке. Ваш список сохранён отдельно.' : 'Выбрано ' + size + ' из ' + limit + '.') +
+        ' На узком экране таблицу можно прокрутить вправо.'
+      : isShared ? 'Не удалось найти товары из ссылки. Откройте своё сравнение или вернитесь к каталогу.'
       : 'Отметьте до трёх товаров в каталоге.';
     wrapper.hidden = size === 0;
     if (!size) {
@@ -97,18 +152,22 @@ let favorites = new Set();
     const corner = element('th', 'Характеристика');
     corner.scope = 'col';
     heading.append(corner);
-    const minimum = Math.min(...state.products.map((item) => item.price));
-    const showPriceBadge = size > 1 && state.products.some((item) => item.price > minimum);
-    for (const item of state.products) {
+    const minimum = Math.min(...view.products.map((item) => item.price));
+    const showPriceBadge = size > 1 && view.products.some((item) => item.price > minimum);
+    for (const item of view.products) {
       const cell = element('th');
       cell.scope = 'col';
       const link = element('a', '', 'comparison-product');
       link.href = 'product.html?id=' + encodeURIComponent(item.id);
-      const img = element('img');
-      img.src = 'images/' + encodeURIComponent(item.image);
-      img.alt = '';
-      img.loading = 'lazy';
-      link.append(img, element('span', item.title));
+      const image = item.image || find(find(item.id)?.[10]?.[0])?.[9];
+      if (image) {
+        const img = element('img');
+        img.src = 'images/' + encodeURIComponent(image);
+        img.alt = '';
+        img.loading = 'lazy';
+        link.append(img);
+      }
+      link.append(element('span', item.title));
       cell.append(link);
       if (showPriceBadge && item.price === minimum) {
         cell.append(element('span', 'Самая низкая цена', 'comparison-price-badge'));
@@ -117,7 +176,7 @@ let favorites = new Set();
       remove.type = 'button';
       remove.dataset.compareRemove = item.id;
       remove.setAttribute('aria-label', 'Убрать из сравнения: ' + item.title);
-      cell.append(remove);
+      if (!isShared) cell.append(remove);
       heading.append(cell);
     }
 
@@ -167,7 +226,7 @@ let favorites = new Set();
   async function update(payload, onSuccess) {
     if (busy) return;
     if (!state) {
-      toast('Не удалось загрузить списки. Попробуйте ещё раз.');
+      toast('Не удалось загрузить списки. Попробуйте ещё раз.', 'error');
       load();
       return;
     }
@@ -179,7 +238,7 @@ let favorites = new Set();
       apply(view);
       onSuccess?.();
     } catch (error) {
-      if (current === revision) toast(error.message);
+      if (current === revision) toast(error.message, 'error');
     } finally {
       if (current === revision) busy = false;
     }
@@ -207,6 +266,36 @@ let favorites = new Set();
       });
     }
   });
+
+  shareButton?.addEventListener('click', async () => {
+    const ids = (sharedView || state)?.comparison || [];
+    if (ids.length < 2) return;
+    if (!['https:', 'http:'].includes(location.protocol)) {
+      toast('Откройте сайт через сервер, чтобы получить ссылку для сравнения.', 'error');
+      return;
+    }
+    const url = new URL('catalog.html', document.baseURI);
+    url.searchParams.set('compare', ids.join(','));
+    url.hash = 'comparison';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      shareFallback.hidden = true;
+      toast('Ссылка на сравнение скопирована.', 'success');
+    } catch {
+      const input = document.querySelector('#compare-share-url');
+      input.value = url.href;
+      shareFallback.hidden = false;
+      input.focus();
+      input.select();
+    }
+  });
+
+  if (isShared) {
+    renderComparison();
+    if (location.hash === '#comparison') {
+      requestAnimationFrame(() => document.querySelector('#comparison').scrollIntoView());
+    }
+  }
 
   sort?.addEventListener('change', renderFavorites);
   retry?.addEventListener('click', load);

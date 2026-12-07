@@ -83,7 +83,7 @@ func (a *API) accountView(login string, user account) accountView {
 	for _, item := range view.Orders {
 		id := "order:" + item.ID
 		view.Notifications = append(view.Notifications, notification{
-			ID: id, Kind: "order", Title: "Заявка № " + item.ID + " сохранена",
+			ID: id, Kind: "order", Title: "Заказ № " + item.ID + " оформлен",
 			OrderID: item.ID, Date: &item.Date, Read: user.ReadNotifications[id],
 		})
 	}

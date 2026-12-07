@@ -10,13 +10,13 @@
     />
     <meta name="robots" content="noindex, follow" />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/style.css?v=collections" />
+    <link rel="stylesheet" href="css/style.css?v=orders-promos" />
     <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/data.js" defer></script>
-    <script src="js/main.js?v=collections" defer></script>
-    <script src="js/collections.js" defer></script>
-    <script src="js/account.js?v=collections" defer></script>
-    <script src="js/support.js" defer></script>
+    <script src="js/main.js?v=orders-promos" defer></script>
+    <script src="js/collections.js?v=orders-promos" defer></script>
+    <script src="js/account.js?v=orders-promos" defer></script>
+    <script src="js/support.js?v=orders-promos" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -1532,7 +1532,7 @@
             aria-controls="account-orders"
             tabindex="-1"
           >
-            Заявки
+            Заказы
           </button>
           <button
             id="account-tab-favorites"
@@ -1564,7 +1564,7 @@
         >
           <div class="account-metrics">
             <button type="button" data-account-jump="orders">
-              <strong data-order-count>0</strong><span>Заявки</span>
+              <strong data-order-count>0</strong><span>Заказы</span>
             </button>
             <button type="button" data-account-jump="favorites">
               <strong data-favorite-count>0</strong><span>Избранное</span>
@@ -1584,9 +1584,9 @@
           tabindex="0"
           hidden
         >
-          <h3>История заявок</h3>
+          <h3>История заказов</h3>
           <p class="muted" data-account-orders-empty>
-            Пока нет заявок. Новые заявки, оформленные после входа, появятся здесь.
+            Пока нет заказов. Новые заказы, оформленные после входа, появятся здесь.
           </p>
           <ul class="account-records" data-account-orders></ul>
         </div>
@@ -1632,10 +1632,10 @@
       </div>
       <div id="cart-items"></div>
       <div class="modal__total">Итого <strong id="cart-total">0 ₽</strong></div>
-      <a class="button" href="order.html" id="checkout">Перейти к заявке</a>
+      <a class="button" href="order.html" id="checkout">Оформить заказ</a>
       <p class="muted">Корзина сохраняется в этом браузере.</p>
     </dialog>
-    <div class="toast" role="status" aria-live="polite"></div>
+    <div class="toast" popover="manual" role="status" aria-live="polite"></div>
     <a class="back-to-top" href="#top" aria-label="Наверх страницы" title="Наверх страницы" hidden
       ><span class="back-to-top__progress" aria-hidden="true"></span>
       <svg

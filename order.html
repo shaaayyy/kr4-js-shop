@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Оформление заявки — FREQ</title>
+    <title>Оформление заказа — FREQ</title>
     <meta
       name="description"
-      content="Проверьте содержимое корзины и заполните контактные данные для заявки на оборудование или плагины FREQ."
+      content="Проверьте содержимое корзины и заполните контактные данные для заказа на оборудование или плагины FREQ."
     />
     <meta name="robots" content="noindex, follow" />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/style.css?v=collections" />
+    <link rel="stylesheet" href="css/style.css?v=orders-promos" />
     <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/data.js" defer></script>
-    <script src="js/main.js?v=collections" defer></script>
-    <script src="js/collections.js" defer></script>
-    <script src="js/account.js?v=collections" defer></script>
-    <script src="js/support.js" defer></script>
+    <script src="js/main.js?v=orders-promos" defer></script>
+    <script src="js/collections.js?v=orders-promos" defer></script>
+    <script src="js/account.js?v=orders-promos" defer></script>
+    <script src="js/support.js?v=orders-promos" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -113,10 +113,10 @@
     </header>
     <main tabindex="-1" id="main">
       <nav class="breadcrumbs container" aria-label="Хлебные крошки">
-        <a href="index.html">Главная</a><span>/</span><span aria-current="page">Заявка</span>
+        <a href="index.html">Главная</a><span>/</span><span aria-current="page">Заказ</span>
       </nav>
       <section class="section section--top container">
-        <h1 class="page-title">Оформление заявки<span class="accent">.</span></h1>
+        <h1 class="page-title">Оформление заказа<span class="accent">.</span></h1>
         <p class="lead">Заполните контактные данные и проверьте состав корзины.</p>
         <div class="order-layout">
           <section>
@@ -156,7 +156,9 @@
                   placeholder="+7 (999) 123-45-67"
                 />
               </div>
-              <div class="field" id="delivery-city-field" hidden>
+              <div class="field order-form__wide" id="delivery-fields" hidden>
+                <h3>Доставка аппаратуры</h3>
+                <p class="muted">Укажите адрес для физических товаров в заказе.</p>
                 <label for="delivery-city">Город доставки *</label
                 ><input
                   id="delivery-city"
@@ -166,19 +168,20 @@
                   placeholder="Введите город"
                   disabled
                 />
+                <label for="delivery-address">Адрес доставки *</label>
+                <input
+                  id="delivery-address"
+                  name="address"
+                  minlength="3"
+                  maxlength="240"
+                  autocomplete="street-address"
+                  placeholder="Улица, дом, квартира или офис"
+                  disabled
+                />
               </div>
-              <div class="field">
-                <label for="date">Желаемая дата связи</label
-                ><input id="date" name="date" type="date" />
-              </div>
-              <div class="field">
-                <label for="purpose">С чем нужна помощь?</label
-                ><select id="purpose" name="purpose">
-                  <option>Оформление заказа</option>
-                  <option>Выбор оборудования</option>
-                  <option>Подключение и совместимость</option>
-                </select>
-              </div>
+              <p class="muted order-form__wide" id="digital-order-note" hidden>
+                Для цифровых товаров адрес доставки не нужен. Укажите электронную почту для связи по заказу.
+              </p>
               <div class="field order-form__wide">
                 <label for="comment">Комментарий</label
                 ><textarea
@@ -190,9 +193,9 @@
                 ></textarea>
               </div>
               <div class="order-form__wide">
-                <button class="button" type="submit">Сформировать заявку</button>
+                <button class="button" type="submit">Оформить заказ</button>
                 <p class="muted">
-                  * Обязательные поля. Контакты сохраняются вместе с заявкой на сервере.
+                  * Обязательные поля. Контакты сохраняются вместе с заказом на сервере.
                 </p>
               </div>
               <div
@@ -207,7 +210,15 @@
           <aside class="order-summary">
             <h2>Состав корзины</h2>
             <div id="order-items"></div>
-            <p class="muted">Итог включает стоимость товаров. Доставка рассчитывается отдельно.</p>
+            <form class="promo-form" id="promo-form" novalidate>
+              <label for="promo-code">Промокод</label>
+              <div class="promo-form__controls">
+                <input id="promo-code" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Например, FREQ10" />
+                <button class="button button--outline" type="submit">Применить</button>
+              </div>
+              <p class="muted" id="promo-status" role="status" hidden></p>
+            </form>
+            <p class="muted" id="delivery-price-note" hidden>Стоимость доставки аппаратуры рассчитывается отдельно.</p>
             <a class="text-link" href="catalog.html">Вернуться в каталог</a>
           </aside>
         </div>
@@ -406,7 +417,7 @@
             aria-controls="account-orders"
             tabindex="-1"
           >
-            Заявки
+            Заказы
           </button>
           <button
             id="account-tab-favorites"
@@ -438,7 +449,7 @@
         >
           <div class="account-metrics">
             <button type="button" data-account-jump="orders">
-              <strong data-order-count>0</strong><span>Заявки</span>
+              <strong data-order-count>0</strong><span>Заказы</span>
             </button>
             <button type="button" data-account-jump="favorites">
               <strong data-favorite-count>0</strong><span>Избранное</span>
@@ -458,9 +469,9 @@
           tabindex="0"
           hidden
         >
-          <h3>История заявок</h3>
+          <h3>История заказов</h3>
           <p class="muted" data-account-orders-empty>
-            Пока нет заявок. Новые заявки, оформленные после входа, появятся здесь.
+            Пока нет заказов. Новые заказы, оформленные после входа, появятся здесь.
           </p>
           <ul class="account-records" data-account-orders></ul>
         </div>
@@ -506,10 +517,10 @@
       </div>
       <div id="cart-items"></div>
       <div class="modal__total">Итого <strong id="cart-total">0 ₽</strong></div>
-      <a class="button" href="order.html" id="checkout">Перейти к заявке</a>
+      <a class="button" href="order.html" id="checkout">Оформить заказ</a>
       <p class="muted">Корзина сохраняется в этом браузере.</p>
     </dialog>
-    <div class="toast" role="status" aria-live="polite"></div>
+    <div class="toast" popover="manual" role="status" aria-live="polite"></div>
     <a class="back-to-top" href="#top" aria-label="Наверх страницы" title="Наверх страницы" hidden
       ><span class="back-to-top__progress" aria-hidden="true"></span>
       <svg

@@ -116,8 +116,8 @@
       const row = element('li');
       const heading = element('div', '', 'account-record__heading');
       heading.append(
-        element('strong', 'Заявка № ' + order.id),
-        element('span', 'Сохранена', 'account-record__tag'),
+        element('strong', 'Заказ № ' + order.id),
+        element('span', 'Оформлен', 'account-record__tag'),
       );
       row.append(heading);
       const details = element(
@@ -126,18 +126,21 @@
         'muted',
       );
       const names = order.items.map((line) => line.title + ' × ' + line.quantity).join(', ');
-      row.append(details, element('p', names || 'Консультация'));
+      row.append(details, element('p', names || 'Состав заказа не указан'));
+      if (order.promoCode) {
+        row.append(element('p', order.promoCode + ' · скидка ' + formatPrice(order.discount || 0), 'muted'));
+      }
       return row;
     });
     dialog.querySelector('[data-account-orders]').replaceChildren(...items);
     dialog.querySelector('[data-account-orders-empty]').hidden = orders.length > 0;
     dialog.querySelector('[data-order-count]').textContent = String(orders.length);
     dialog.querySelector('[data-account-recent]').textContent = orders.length
-      ? 'Последняя заявка: № ' +
+      ? 'Последний заказ: № ' +
         orders[0].id +
         ' · ' +
         dateFormatter.format(new Date(orders[0].date))
-      : 'Здесь появятся заявки, оформленные после входа.';
+      : 'Здесь появятся заказы, оформленные после входа.';
   }
 
   function renderBadge(notifications) {
@@ -228,6 +231,7 @@
     try {
       await refreshProfile(true);
     } catch (error) {
+      toast(error.message, 'error');
       showProfile(null);
       status.textContent = error.message;
     } finally {
@@ -253,6 +257,7 @@
       setMode(false);
       login.focus();
     } catch (error) {
+      toast(error.message, 'error');
       dashboardStatus.textContent = error.message;
     } finally {
       setBusy(false);
@@ -275,6 +280,7 @@
       await refreshProfile(true);
       if (dialog.open) close.focus();
     } catch (error) {
+      toast(error.message, 'error');
       status.textContent = error.message;
     } finally {
       password.value = '';
@@ -297,6 +303,7 @@
         : 'Настройки сохранены.';
       if (restoreFocus && dialog.open) document.getElementById('account-tab-notifications').focus();
     } catch (error) {
+      toast(error.message, 'error');
       dashboardStatus.textContent = error.message;
       preference.checked = current.offersEnabled;
     } finally {

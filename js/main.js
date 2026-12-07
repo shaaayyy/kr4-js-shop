@@ -53,28 +53,44 @@ cart = Object.fromEntries(
 );
 const total = () => Object.entries(cart).reduce((s, [id, q]) => s + find(id)[3] * q, 0);
 const itemPrice = (product) => (product[3] === 0 ? 'Бесплатно' : formatPrice(product[3]));
-const deliveryField = document.querySelector('#delivery-city-field');
-function updateDeliveryField() {
-  if (!deliveryField) return;
-  const hasHardware = Object.keys(cart).some((id) => find(id)[2] === 'hardware');
-  deliveryField.hidden = !hasHardware;
-  const input = deliveryField.querySelector('input');
-  input.required = hasHardware;
-  input.disabled = !hasHardware;
+const deliveryFields = document.querySelector('#delivery-fields');
+
+function orderItems() {
+  return Object.entries(cart).map(([productId, quantity]) => ({ productId, quantity }));
 }
+
+function updateDeliveryField() {
+  if (!deliveryFields) return;
+  const ids = Object.keys(cart);
+  const hasHardware = ids.some((id) => find(id)[2] === 'hardware');
+  deliveryFields.hidden = !hasHardware;
+  for (const input of deliveryFields.querySelectorAll('input')) {
+    input.required = hasHardware;
+    input.disabled = !hasHardware;
+  }
+  document.querySelector('#delivery-price-note').hidden = !hasHardware;
+  document.querySelector('#digital-order-note').hidden = hasHardware || ids.length === 0;
+}
+
 let toastTimer;
-function toast(text) {
+function toast(text, kind = 'info') {
   const el = document.querySelector('.toast');
+  if (!el) return;
+  el.dataset.kind = kind;
   el.textContent = text;
+  if (el.showPopover && !el.matches(':popover-open')) el.showPopover();
   el.classList.add('toast--visible');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('toast--visible'), 2600);
+  toastTimer = setTimeout(() => {
+    el.classList.remove('toast--visible');
+    if (el.hidePopover && el.matches(':popover-open')) el.hidePopover();
+  }, kind === 'error' ? 6500 : 4500);
 }
 function save() {
   try {
     localStorage.setItem('freq-cart', JSON.stringify(cart));
   } catch {
-    toast('Хранилище недоступно: корзина сохранится только до обновления страницы.');
+    toast('Хранилище недоступно: корзина сохранится только до обновления страницы.', 'error');
   }
   renderCart();
 }
@@ -95,14 +111,17 @@ function renderCart() {
   const checkout = document.querySelector('#checkout');
   checkout.hidden = !count;
   const order = document.querySelector('#order-items');
-  if (order)
+  if (order) {
     order.innerHTML =
-      rows + `<div class="modal__total">Итого <strong>${formatPrice(total())}</strong></div>`;
+      rows + '<div id="order-totals"></div>';
+    updatePromoForCart();
+    renderOrderTotals();
+  }
 }
 function add(id) {
   if (!find(id)) return;
   if ((cart[id] || 0) >= 99) {
-    toast('Максимум 99 единиц');
+    toast('Максимум 99 единиц одного товара.', 'error');
     return;
   }
   cart[id] = (cart[id] || 0) + 1;
@@ -304,7 +323,7 @@ if (productName) {
     const note = document.querySelector('#product-note');
     note.textContent =
       category === 'hardware'
-        ? 'Физический товар. Укажите город доставки в заявке.'
+        ? 'Физический товар. Укажите город и адрес доставки в заказе.'
         : 'Цифровой товар. Лицензия через сайт не выдаётся.';
     document.title = name + ' — FREQ';
     const productUrl = new URL(document.querySelector('meta[property="og:url"]').content);
@@ -433,8 +452,78 @@ async function apiRequest(endpoint, payload) {
 }
 
 const orderForm = document.querySelector('#order-form');
+const promoForm = document.querySelector('#promo-form');
+const promoInput = document.querySelector('#promo-code');
+const promoStatus = document.querySelector('#promo-status');
+let appliedPromo;
+
+function currentPromoCode() {
+  return promoInput.value.trim().toUpperCase();
+}
+
+function setPromoStatus(text, error = false) {
+  promoStatus.textContent = text;
+  promoStatus.hidden = !text;
+  promoStatus.classList.toggle('promo-status--error', error);
+}
+
+function updatePromoForCart() {
+  if (appliedPromo && appliedPromo.basket !== JSON.stringify(orderItems())) {
+    appliedPromo = undefined;
+    setPromoStatus('Корзина изменилась. Примените промокод ещё раз.');
+  }
+}
+
+function renderOrderTotals() {
+  const summary = document.querySelector('#order-totals');
+  if (!summary) return;
+  const price = appliedPromo?.price;
+  summary.innerHTML = price
+    ? `<div class="order-price-line">Товары <span>${formatPrice(price.subtotal)}</span></div>
+       <div class="order-price-line order-price-line--discount">Скидка <span>−${formatPrice(price.discount || 0)}</span></div>
+       <div class="modal__total">Итого <strong>${formatPrice(price.total)}</strong></div>`
+    : `<div class="modal__total">Итого <strong>${formatPrice(total())}</strong></div>`;
+}
+
+if (promoForm) {
+  promoInput.addEventListener('input', () => {
+    if (appliedPromo?.price.promoCode !== currentPromoCode()) appliedPromo = undefined;
+    setPromoStatus('');
+    renderOrderTotals();
+  });
+  const button = promoForm.querySelector('button');
+  promoForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const promoCode = currentPromoCode();
+    const items = orderItems();
+    const basket = JSON.stringify(items);
+    appliedPromo = undefined;
+    renderOrderTotals();
+    button.disabled = true;
+    setPromoStatus('Проверяем промокод…');
+    try {
+      const price = await apiRequest('orders/quote', { promoCode, items });
+      if (promoCode !== currentPromoCode() || basket !== JSON.stringify(orderItems())) {
+        throw new Error('Промокод или корзина изменились. Примените код ещё раз.');
+      }
+      appliedPromo = { price, basket };
+      const message = 'Промокод ' + price.promoCode + ' применён. Скидка ' + formatPrice(price.discount || 0) + '.';
+      setPromoStatus(message);
+      toast(message, 'success');
+    } catch (error) {
+      setPromoStatus(error.message, true);
+      toast(error.message, 'error');
+    } finally {
+      button.disabled = false;
+      renderOrderTotals();
+    }
+  });
+}
+
 if (orderForm) {
   const success = document.querySelector('#form-success');
+  let invalidToastQueued = false;
   function showFieldError(field) {
     const errorId = field.id + '-error';
     let error = document.getElementById(errorId);
@@ -450,13 +539,21 @@ if (orderForm) {
       field.validity.patternMismatch && field.id === 'phone'
         ? 'Введите телефон в формате +7 (999) 123-45-67.'
         : field.validationMessage;
+    return error.textContent;
   }
 
   orderForm.addEventListener(
     'invalid',
     (event) => {
       success.hidden = true;
-      showFieldError(event.target);
+      const field = event.target;
+      const message = showFieldError(field);
+      if (!invalidToastQueued) {
+        invalidToastQueued = true;
+        const label = field.labels?.[0]?.textContent.replace(/\s*\*$/, '').trim();
+        toast((label ? label + ': ' : '') + message, 'error');
+        setTimeout(() => (invalidToastQueued = false), 0);
+      }
     },
     true,
   );
@@ -476,9 +573,22 @@ if (orderForm) {
   orderForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submitOrder.disabled) return;
+    const items = orderItems();
+    if (!items.length) {
+      toast('Корзина пуста. Добавьте товар перед оформлением заказа.', 'error');
+      return;
+    }
+    if (promoForm.querySelector('button').disabled) {
+      toast('Дождитесь проверки промокода и отправьте заказ ещё раз.', 'error');
+      return;
+    }
+    if (currentPromoCode() && !appliedPromo) {
+      toast('Нажмите «Применить», чтобы проверить промокод, или очистите поле.', 'error');
+      promoInput.focus();
+      return;
+    }
     const fields = Object.fromEntries(new FormData(orderForm));
-    const items = Object.entries(cart).map(([productId, quantity]) => ({ productId, quantity }));
-    const payload = { ...fields, items };
+    const payload = { ...fields, items, promoCode: appliedPromo?.price.promoCode || '' };
     const content = JSON.stringify(payload);
     submitOrder.disabled = true;
     success.hidden = true;
@@ -486,20 +596,25 @@ if (orderForm) {
       if (pendingOrder?.content !== content) pendingOrder = { content, id: crypto.randomUUID() };
       const receipt = await apiRequest('orders', { ...payload, requestId: pendingOrder.id });
       success.classList.remove('form-success--error');
-      success.textContent =
-        'Заявка № ' +
-        receipt.id +
-        ' сохранена. Сумма товаров — ' +
-        formatPrice(receipt.total) +
-        '.';
+      success.textContent = 'Заказ № ' + receipt.id + ' оформлен. Сумма товаров — ' + formatPrice(receipt.total) + '.';
+      toast(success.textContent, 'success');
       pendingOrder = undefined;
       document.dispatchEvent(new Event('freq:order-saved'));
       if (JSON.stringify(Object.fromEntries(new FormData(orderForm))) === JSON.stringify(fields)) {
         orderForm.reset();
       }
+      appliedPromo = undefined;
+      promoForm.reset();
+      setPromoStatus('');
+      for (const { productId, quantity } of items) {
+        if ((cart[productId] || 0) <= quantity) delete cart[productId];
+        else cart[productId] -= quantity;
+      }
+      save();
     } catch (error) {
       success.classList.add('form-success--error');
       success.textContent = error.message;
+      toast(error.message, 'error');
     } finally {
       submitOrder.disabled = false;
       success.hidden = false;

@@ -19,6 +19,8 @@ type orderInput struct {
 	Name      string     `json:"name"`
 	Email     string     `json:"email"`
 	Phone     string     `json:"phone"`
+	Address   string     `json:"address,omitempty"`
+	PromoCode string     `json:"promoCode,omitempty"`
 	City      string     `json:"city"`
 	Date      string     `json:"date"`
 	Purpose   string     `json:"purpose"`
@@ -33,8 +35,8 @@ type orderLine struct {
 }
 
 type receipt struct {
-	ID    string `json:"id"`
-	Total int    `json:"total"`
+	ID string `json:"id"`
+	orderPricing
 }
 
 type order struct {
@@ -57,12 +59,24 @@ func (a *API) createOrder(w http.ResponseWriter, r *http.Request) {
 	input.Email = strings.TrimSpace(input.Email)
 	input.Phone = strings.TrimSpace(input.Phone)
 	input.City = strings.TrimSpace(input.City)
+	input.Address = strings.TrimSpace(input.Address)
+	input.PromoCode = strings.ToUpper(strings.TrimSpace(input.PromoCode))
 	input.Comment = strings.TrimSpace(input.Comment)
-	if !requestIDPattern.MatchString(input.RequestID) || !validLength(input.Name, 2, 100) ||
-		!validEmail(input.Email) || !validLength(input.City, 0, 120) ||
-		!validLength(input.Comment, 0, 1000) ||
-		(input.Phone != "" && !phonePattern.MatchString(input.Phone)) {
-		reject(w, http.StatusBadRequest, "Проверьте контактные данные заявки.")
+	switch {
+	case !requestIDPattern.MatchString(input.RequestID):
+		reject(w, http.StatusBadRequest, "Не удалось создать номер запроса. Обновите страницу и попробуйте снова.")
+		return
+	case !validLength(input.Name, 2, 100):
+		reject(w, http.StatusBadRequest, "Имя должно содержать от 2 до 100 символов.")
+		return
+	case !validEmail(input.Email):
+		reject(w, http.StatusBadRequest, "Введите корректный адрес электронной почты.")
+		return
+	case input.Phone != "" && !phonePattern.MatchString(input.Phone):
+		reject(w, http.StatusBadRequest, "Введите телефон в формате +7 (999) 123-45-67.")
+		return
+	case !validLength(input.Comment, 0, 1000):
+		reject(w, http.StatusBadRequest, "Комментарий не должен быть длиннее 1000 символов.")
 		return
 	}
 	if _, err := time.Parse(time.DateOnly, input.Date); input.Date != "" && err != nil {
@@ -70,32 +84,27 @@ func (a *API) createOrder(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	switch input.Purpose {
-	case "Оформление заказа", "Выбор оборудования", "Подключение и совместимость":
+	case "", "Оформление заказа", "Выбор оборудования", "Подключение и совместимость":
 	default:
 		reject(w, http.StatusBadRequest, "Укажите, с чем нужна помощь.")
 		return
 	}
-	if len(input.Items) > len(a.products) {
-		reject(w, http.StatusBadRequest, "Проверьте состав корзины.")
+	price, lines, hasHardware, err := a.priceOrder(input.Items, input.PromoCode)
+	if err != nil {
+		reject(w, http.StatusBadRequest, err.Error())
 		return
 	}
-
-	lines := make([]orderLine, 0, len(input.Items))
-	seen := make(map[string]bool, len(input.Items))
-	total := 0
-	for _, item := range input.Items {
-		product, exists := a.products[item.ProductID]
-		if !exists || seen[item.ProductID] || item.Quantity < 1 || item.Quantity > 99 {
-			reject(w, http.StatusBadRequest, "Проверьте состав корзины.")
-			return
-		}
-		if product.Category == "hardware" && input.City == "" {
+	if hasHardware {
+		if !validLength(input.City, 1, 120) {
 			reject(w, http.StatusBadRequest, "Укажите город доставки аппаратуры.")
 			return
 		}
-		seen[item.ProductID] = true
-		total += product.Price * item.Quantity
-		lines = append(lines, orderLine{cartItem: item, Title: product.Title, UnitPrice: product.Price})
+		if !validLength(input.Address, 3, 240) {
+			reject(w, http.StatusBadRequest, "Укажите адрес доставки аппаратуры.")
+			return
+		}
+	} else {
+		input.City, input.Address = "", ""
 	}
 
 	s := a.store
@@ -104,13 +113,13 @@ func (a *API) createOrder(w http.ResponseWriter, r *http.Request) {
 	login := s.currentLogin(r)
 	if previous, exists := s.db.Orders[input.RequestID]; exists {
 		if previous.Login != login || !reflect.DeepEqual(previous.Input, input) {
-			reject(w, http.StatusConflict, "Эта заявка уже обработана с другими данными.")
+			reject(w, http.StatusConflict, "Этот заказ уже оформлен с другими данными.")
 			return
 		}
 		respond(w, http.StatusOK, previous.Receipt)
 		return
 	}
-	confirmation := receipt{ID: strings.ToUpper(hex.EncodeToString(randomBytes(8))), Total: total}
+	confirmation := receipt{ID: strings.ToUpper(hex.EncodeToString(randomBytes(8))), orderPricing: price}
 	s.db.Orders[input.RequestID] = order{
 		Receipt: confirmation, Input: input, Lines: lines, Login: login, CreatedAt: time.Now().UTC(),
 	}
