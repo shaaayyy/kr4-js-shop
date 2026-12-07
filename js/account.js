@@ -247,6 +247,7 @@
     setBusy(true);
     try {
       await apiRequest('logout', {});
+      document.dispatchEvent(new Event('freq:session-change'));
       showProfile(null);
       renderDashboard({ profile: null });
       setMode(false);
@@ -257,9 +258,8 @@
       setBusy(false);
     }
   });
-  window.addEventListener('storage', (event) => {
-    if ((event.key === 'freq-favorites' || event.key === null) && !dashboard.hidden)
-      renderFavorites();
+  document.addEventListener('freq:collections-change', () => {
+    if (!dashboard.hidden) renderFavorites();
   });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -271,6 +271,7 @@
     if (registering) inputs.email = email.value.trim();
     try {
       await apiRequest(registering ? 'register' : 'login', inputs);
+      document.dispatchEvent(new Event('freq:session-change'));
       await refreshProfile(true);
       if (dialog.open) close.focus();
     } catch (error) {

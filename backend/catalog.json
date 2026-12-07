@@ -6,7 +6,27 @@
     "category": "hardware",
     "price": 86990,
     "brand": "Korg",
-    "image": "korg-minilogue-xd.jpg"
+    "image": "korg-minilogue-xd.jpg",
+    "type": "СИНТЕЗАТОР",
+    "alt": "Чёрный синтезатор Korg minilogue xd показан под углом: впереди белые и чёрные клавиши, на наклонной панели видны ряды регуляторов и переключателей.",
+    "specs": [
+      [
+        "Звуковой движок",
+        "Гибридный"
+      ],
+      [
+        "Клавиатура",
+        "37 мини-клавиш"
+      ],
+      [
+        "Полифония",
+        "4 голоса"
+      ],
+      [
+        "Подключение",
+        "Стереовыходы L/MONO и R, MIDI In/Out, USB, Sync In/Out"
+      ]
+    ]
   },
   {
     "id": "arturia-minifreak",
@@ -15,7 +35,27 @@
     "category": "hardware",
     "price": 79990,
     "brand": "Arturia",
-    "image": "arturia-minifreak.png"
+    "image": "arturia-minifreak.png",
+    "type": "СИНТЕЗАТОР",
+    "alt": "На передней панели Arturia MiniFreak над мини-клавиатурой расположены ползунки слева, оранжевые кнопки ближе к центру и ряды тёмных регуляторов справа.",
+    "specs": [
+      [
+        "Звуковой движок",
+        "Гибридный"
+      ],
+      [
+        "Клавиатура",
+        "37 мини-клавиш с послекасанием"
+      ],
+      [
+        "Полифония",
+        "6 голосов"
+      ],
+      [
+        "Подключение",
+        "Стереовыходы, аудиовход, MIDI In/Out/Thru, USB"
+      ]
+    ]
   },
   {
     "id": "yamaha-reface-cs",
@@ -24,7 +64,27 @@
     "category": "hardware",
     "price": 56990,
     "brand": "Yamaha",
-    "image": "yamaha-reface-cs.webp"
+    "image": "yamaha-reface-cs.webp",
+    "type": "СИНТЕЗАТОР",
+    "alt": "Белый Yamaha reface CS показан сверху: над короткой клавиатурой проходит тёмная полоса с ползунками, по краям корпуса расположены решётки динамиков.",
+    "specs": [
+      [
+        "Звуковой движок",
+        "Цифровое аналоговое моделирование"
+      ],
+      [
+        "Клавиатура",
+        "37 мини-клавиш"
+      ],
+      [
+        "Полифония",
+        "8 голосов"
+      ],
+      [
+        "Подключение",
+        "Стереовыходы L/MONO и R, AUX In, MIDI через адаптер, USB"
+      ]
+    ]
   },
   {
     "id": "novation-bass-station-ii",
@@ -33,7 +93,27 @@
     "category": "hardware",
     "price": 62990,
     "brand": "Novation",
-    "image": "novation-bass-station-ii.webp"
+    "image": "novation-bass-station-ii.webp",
+    "type": "СИНТЕЗАТОР",
+    "alt": "Чёрный Novation Bass Station II показан спереди. Над мини-клавиатурой видна тонкая синяя полоса, выше — круглые ручки и кнопки на наклонной панели.",
+    "specs": [
+      [
+        "Звуковой движок",
+        "Аналоговый"
+      ],
+      [
+        "Клавиатура",
+        "25 полноразмерных клавиш с послекасанием"
+      ],
+      [
+        "Полифония",
+        "Монофонический режим и парафония"
+      ],
+      [
+        "Подключение",
+        "Монофонический линейный выход, аудиовход, MIDI In/Out, USB"
+      ]
+    ]
   },
   {
     "id": "roland-juno-x",
@@ -42,7 +122,27 @@
     "category": "hardware",
     "price": 234990,
     "brand": "Roland",
-    "image": "roland-juno-x.jpg"
+    "image": "roland-juno-x.jpg",
+    "type": "СИНТЕЗАТОР",
+    "alt": "На Roland JUNO-X ряды ползунков разделены красной и синей разметкой. Под ними тянется клавиатура, а левее клавиш расположены органы управления.",
+    "specs": [
+      [
+        "Звуковой движок",
+        "Цифровой ZEN-Core"
+      ],
+      [
+        "Клавиатура",
+        "61 клавиша с послекасанием"
+      ],
+      [
+        "Полифония",
+        "Зависит от модели звукового движка"
+      ],
+      [
+        "Подключение",
+        "Стереовыходы, MIDI In/Out, USB, вход для микрофона"
+      ]
+    ]
   },
   {
     "id": "sequential-take-5",
@@ -51,7 +151,27 @@
     "category": "hardware",
     "price": 174990,
     "brand": "Sequential",
-    "image": "sequential-take-5.png"
+    "image": "sequential-take-5.png",
+    "type": "СИНТЕЗАТОР",
+    "alt": "Серый Sequential Take 5 показан спереди. Верхнюю панель занимают ряды круглых ручек, а слева над клавишами видна пара колёс управления.",
+    "specs": [
+      [
+        "Звуковой движок",
+        "Аналоговый тракт с цифровыми эффектами"
+      ],
+      [
+        "Клавиатура",
+        "44 полноразмерные клавиши"
+      ],
+      [
+        "Полифония",
+        "5 голосов"
+      ],
+      [
+        "Подключение",
+        "Стереовыходы, MIDI In/Out/Thru, USB"
+      ]
+    ]
   },
   {
     "id": "cla-2a",
@@ -60,7 +180,10 @@
     "category": "effect",
     "price": 4490,
     "brand": "Waves",
-    "image": "cla-2a.png"
+    "image": "cla-2a.png",
+    "type": "КОМПРЕССОР",
+    "alt": "Светлая панель компрессора Waves CLA-2A стилизована под рэковый прибор: по центру жёлтый стрелочный индикатор, по сторонам две крупные ручки.",
+    "prototype": "Teletronix LA-2A"
   },
   {
     "id": "virtual-buss-compressors",
@@ -69,7 +192,10 @@
     "category": "effect",
     "price": 0,
     "brand": "Slate Digital",
-    "image": "virtual-buss-compressors.jpg"
+    "image": "virtual-buss-compressors.jpg",
+    "type": "КОМПРЕССИЯ",
+    "alt": "Три тёмных компрессора Slate Digital Virtual Buss Compressors расположены один над другим. У каждого свой ряд ручек и подсвеченные стрелочные индикаторы.",
+    "prototype": "Шинный компрессор SSL 4000 в модели FG-Grey"
   },
   {
     "id": "decapitator",
@@ -78,7 +204,10 @@
     "category": "effect",
     "price": 6990,
     "brand": "Soundtoys",
-    "image": "decapitator.png"
+    "image": "decapitator.png",
+    "type": "САТУРАЦИЯ",
+    "alt": "Тёмная панель Soundtoys Decapitator в деревянной рамке: сверху крупный светлый стрелочный индикатор, слева ручка Drive, внизу ряд кнопок выбора стиля.",
+    "prototype": "Ampex 350, Neve 1057 и Thermionic Culture Vulture"
   },
   {
     "id": "echoboy",
@@ -87,7 +216,10 @@
     "category": "effect",
     "price": 6990,
     "brand": "Soundtoys",
-    "image": "echoboy.png"
+    "image": "echoboy.png",
+    "type": "ДИЛЕЙ",
+    "alt": "На панели Soundtoys EchoBoy зелёная графическая шкала слева, секции с круглыми регуляторами и переключателями в центре и справа, по краям деревянная рамка.",
+    "prototype": "Roland RE-201 Space Echo, Echoplex EP-3 и Ampex ATR-102"
   },
   {
     "id": "valhalla-delay",
@@ -96,7 +228,10 @@
     "category": "effect",
     "price": 4990,
     "brand": "Valhalla DSP",
-    "image": "valhalla-delay.jpg"
+    "image": "valhalla-delay.jpg",
+    "type": "ДИЛЕЙ",
+    "alt": "На чёрной панели Valhalla Delay параметры разбиты на ярко-синие блоки с круглыми ручками. Название плагина и его настройки видны над и под блоками.",
+    "prototype": "Режим Space моделирует Roland RE-201 и RE-301"
   },
   {
     "id": "cla-76",
@@ -105,7 +240,10 @@
     "category": "effect",
     "price": 4490,
     "brand": "Waves",
-    "image": "cla-76.png"
+    "image": "cla-76.png",
+    "type": "КОМПРЕССОР",
+    "alt": "Два интерфейса Waves CLA-76 расположены друг над другом. Верхний светлый с синей полосой у стрелочного индикатора, нижний чёрный с таким же жёлтым индикатором.",
+    "prototype": "1176 в вариантах Blue Stripe и Blackface"
   },
   {
     "id": "verbsuite-classics",
@@ -114,7 +252,10 @@
     "category": "effect",
     "price": 7490,
     "brand": "Slate Digital",
-    "image": "verbsuite-classics.png"
+    "image": "verbsuite-classics.png",
+    "type": "РЕВЕРБЕРАЦИЯ",
+    "alt": "Тёмная панель Slate Digital VerbSuite Classics расположена на синем фоне. В центре крупная серебристая ручка, вокруг — небольшие регуляторы и кнопки.",
+    "prototype": "Студийные ревербераторы, в том числе Bricasti M7"
   },
   {
     "id": "virtual-tape-machines",
@@ -123,7 +264,10 @@
     "category": "effect",
     "price": 6990,
     "brand": "Slate Digital",
-    "image": "virtual-tape-machines.png"
+    "image": "virtual-tape-machines.png",
+    "type": "ЛЕНТОЧНАЯ ЭМУЛЯЦИЯ",
+    "alt": "На крупном плане Slate Digital Virtual Tape Machines справа выделен фиолетовым кругом переключатель типа магнитофона, слева виден переключатель Bias.",
+    "prototype": "Studer A827 и A80 RC"
   },
   {
     "id": "microshift",
@@ -132,7 +276,10 @@
     "category": "effect",
     "price": 5990,
     "brand": "Soundtoys",
-    "image": "microshift.png"
+    "image": "microshift.png",
+    "type": "СТЕРЕО",
+    "alt": "На тёмной панели Soundtoys MicroShift три светлые кнопки выбора режима стоят в центре, а ручки настройки расположены по обе стороны.",
+    "prototype": "Eventide H3000 и AMS DMX 15-80s"
   },
   {
     "id": "crystallizer",
@@ -141,7 +288,10 @@
     "category": "effect",
     "price": 6990,
     "brand": "Soundtoys",
-    "image": "crystallizer.png"
+    "image": "crystallizer.png",
+    "type": "ДИЛЕЙ",
+    "alt": "На тёмной панели Soundtoys Crystallizer в деревянной рамке основной ряд круглых ручек расположен в центре, зелёные индикаторы уровней — справа.",
+    "prototype": "Алгоритм Reverse Shift процессора Eventide H3000"
   },
   {
     "id": "superplate",
@@ -150,7 +300,10 @@
     "category": "effect",
     "price": 7490,
     "brand": "Soundtoys",
-    "image": "superplate.png"
+    "image": "superplate.png",
+    "type": "РЕВЕРБЕРАЦИЯ",
+    "alt": "На тёмной панели Soundtoys SuperPlate в деревянной рамке выделена большая круглая шкала с красной разметкой. Справа от неё видны ручки и зелёные индикаторы.",
+    "prototype": "EMT 140, EMT 240, Audicon, Stocktronics RX4000 и EcoPlate III"
   },
   {
     "id": "soundtoys-color-and-echo",
@@ -160,6 +313,8 @@
     "price": 11990,
     "brand": "Soundtoys",
     "image": null,
+    "type": "НАБОР",
+    "alt": "Коллаж Soundtoys Color & Echo показывает две тёмные панели в деревянных рамках: Decapitator со светлым стрелочным индикатором и EchoBoy с зелёной шкалой.",
     "items": [
       "decapitator",
       "echoboy"
@@ -173,6 +328,8 @@
     "price": 7490,
     "brand": "Waves",
     "image": null,
+    "type": "БАНДЛ",
+    "alt": "Коллаж Waves Classic Dynamics объединяет светлый CLA-2A с центральным стрелочным индикатором и две версии CLA-76: светлую с синей полосой и чёрную.",
     "items": [
       "cla-2a",
       "cla-76"

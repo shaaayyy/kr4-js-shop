@@ -29,11 +29,13 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=collections" />
     <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/data.js" defer></script>
-    <script src="js/main.js?v=account-dashboard" defer></script>
-    <script src="js/account.js" defer></script>
+    <script src="js/main.js?v=collections" defer></script>
+    <script src="js/collections.js" defer></script>
+    <script src="js/account.js?v=collections" defer></script>
+    <script src="js/support.js" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Перейти к основному содержимому</a>
@@ -872,7 +874,10 @@
           aria-live="polite"
           aria-label="Сообщения чата"
         >
-          <p class="support-widget__message">Здравствуйте! Чем могу вам помочь?</p>
+        </div>
+        <div class="support-widget__feedback">
+          <p class="support-widget__status" role="status"></p>
+          <button class="support-widget__retry" type="button" hidden>Повторить</button>
         </div>
         <form class="support-widget__form">
           <label class="sr-only" for="support-question">Ваш вопрос</label>
@@ -881,10 +886,10 @@
             name="question"
             placeholder="Задайте интересующий вас вопрос"
             required
-            maxlength="200"
+            maxlength="500"
             autocomplete="off"
           />
-          <button class="button" type="submit" aria-label="Отправить вопрос">
+          <button class="button" type="submit" aria-label="Отправить вопрос" aria-disabled="true">
             <svg
               width="18"
               height="18"
@@ -901,6 +906,9 @@
             </svg>
           </button>
         </form>
+        <div class="support-widget__help">
+          <a href="contacts.html#feedback-title">Связаться с магазином</a>
+        </div>
       </section>
     </aside>
   </body>

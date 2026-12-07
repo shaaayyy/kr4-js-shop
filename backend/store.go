@@ -28,10 +28,12 @@ type session struct {
 }
 
 type database struct {
-	Accounts   map[string]account   `json:"accounts"`
-	Orders     map[string]order     `json:"orders"`
-	Prices     map[string]int       `json:"prices,omitempty"`
-	PriceDrops map[string]priceDrop `json:"priceDrops,omitempty"`
+	Collections  map[string]savedCollections  `json:"collections,omitempty"`
+	SupportChats map[string][]supportExchange `json:"supportChats,omitempty"`
+	Accounts     map[string]account           `json:"accounts"`
+	Orders       map[string]order             `json:"orders"`
+	Prices       map[string]int               `json:"prices,omitempty"`
+	PriceDrops   map[string]priceDrop         `json:"priceDrops,omitempty"`
 }
 
 type store struct {
@@ -56,6 +58,12 @@ func openStore(path string) (*store, error) {
 	}
 	if s.db.Orders == nil {
 		s.db.Orders = make(map[string]order)
+	}
+	if s.db.SupportChats == nil {
+		s.db.SupportChats = make(map[string][]supportExchange)
+	}
+	if s.db.Collections == nil {
+		s.db.Collections = make(map[string]savedCollections)
 	}
 	return s, nil
 }

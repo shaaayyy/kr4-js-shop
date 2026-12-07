@@ -22,11 +22,18 @@ import (
 var catalogJSON []byte
 
 type product struct {
-	ID       string   `json:"id"`
-	Title    string   `json:"title"`
-	Category string   `json:"category"`
-	Price    int      `json:"price"`
-	Items    []string `json:"items,omitempty"`
+	ID          string      `json:"id"`
+	Description string      `json:"description"`
+	Brand       string      `json:"brand"`
+	Title       string      `json:"title"`
+	Category    string      `json:"category"`
+	Price       int         `json:"price"`
+	Image       string      `json:"image"`
+	Alt         string      `json:"alt"`
+	Type        string      `json:"type"`
+	Prototype   string      `json:"prototype,omitempty"`
+	Specs       [][2]string `json:"specs,omitempty"`
+	Items       []string    `json:"items,omitempty"`
 }
 
 type API struct {
@@ -59,7 +66,11 @@ func (a *API) Register(mux *http.ServeMux) {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		_, _ = w.Write(catalogJSON)
 	})
+	mux.HandleFunc("GET /api/collections", a.getCollections)
+	mux.HandleFunc("POST /api/collections", a.updateCollections)
 	mux.HandleFunc("GET /api/session", a.getSession)
+	mux.HandleFunc("GET /api/support/chat", a.getSupportChat)
+	mux.HandleFunc("POST /api/support/chat", a.sendSupportMessage)
 	mux.HandleFunc("POST /api/register", a.register)
 	mux.HandleFunc("POST /api/login", a.login)
 	mux.HandleFunc("POST /api/logout", a.logout)
@@ -147,6 +158,31 @@ func randomBytes(size int) []byte {
 	bytes := make([]byte, size)
 	_, _ = rand.Read(bytes)
 	return bytes
+}
+
+func validHexToken(value string) bool {
+	if len(value) != 32 {
+		return false
+	}
+	_, err := hex.DecodeString(value)
+	return err == nil
+}
+
+// visitorKey requires the store lock.
+func (s *store) visitorKey(w http.ResponseWriter, r *http.Request, name, path string) string {
+	if login := s.currentLogin(r); login != "" {
+		return "account:" + login
+	}
+	if cookie, err := r.Cookie(name); err == nil && validHexToken(cookie.Value) {
+		return "guest:" + cookie.Value
+	}
+	token := hex.EncodeToString(randomBytes(16))
+	http.SetCookie(w, &http.Cookie{
+		Name: name, Value: token, Path: path, HttpOnly: true,
+		SameSite: http.SameSiteStrictMode, Secure: r.TLS != nil,
+		MaxAge: int((30 * 24 * time.Hour).Seconds()),
+	})
+	return "guest:" + token
 }
 
 func setCookie(w http.ResponseWriter, r *http.Request, value string, maxAge int) {
