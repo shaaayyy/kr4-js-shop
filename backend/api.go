@@ -41,11 +41,21 @@ type API struct {
 	products map[string]product
 }
 
+type Options struct {
+	// SecureCookies is required when the public HTTPS connection terminates at a reverse proxy.
+	SecureCookies bool
+}
+
 func New(databasePath string) (*API, error) {
+	return NewWithOptions(databasePath, Options{})
+}
+
+func NewWithOptions(databasePath string, options Options) (*API, error) {
 	store, err := openStore(databasePath)
 	if err != nil {
 		return nil, err
 	}
+	store.secureCookies = options.SecureCookies
 	var catalog []product
 	if err := json.Unmarshal(catalogJSON, &catalog); err != nil {
 		return nil, err
@@ -151,7 +161,7 @@ func startSession(w http.ResponseWriter, r *http.Request, s *store, login string
 		delete(s.sessions, old.Value)
 	}
 	s.sessions[token] = session{Login: login, Expires: now.Add(sessionLifetime)}
-	setCookie(w, r, token, int(sessionLifetime.Seconds()))
+	s.setSessionCookie(w, r, token, int(sessionLifetime.Seconds()))
 }
 
 func randomBytes(size int) []byte {
@@ -179,16 +189,16 @@ func (s *store) visitorKey(w http.ResponseWriter, r *http.Request, name, path st
 	token := hex.EncodeToString(randomBytes(16))
 	http.SetCookie(w, &http.Cookie{
 		Name: name, Value: token, Path: path, HttpOnly: true,
-		SameSite: http.SameSiteStrictMode, Secure: r.TLS != nil,
+		SameSite: http.SameSiteStrictMode, Secure: s.secureCookies || r.TLS != nil,
 		MaxAge: int((30 * 24 * time.Hour).Seconds()),
 	})
 	return "guest:" + token
 }
 
-func setCookie(w http.ResponseWriter, r *http.Request, value string, maxAge int) {
+func (s *store) setSessionCookie(w http.ResponseWriter, r *http.Request, value string, maxAge int) {
 	http.SetCookie(w, &http.Cookie{
 		Name: sessionCookie, Value: value, Path: "/", MaxAge: maxAge,
-		HttpOnly: true, SameSite: http.SameSiteStrictMode, Secure: r.TLS != nil,
+		HttpOnly: true, SameSite: http.SameSiteStrictMode, Secure: s.secureCookies || r.TLS != nil,
 	})
 }
 
@@ -280,6 +290,6 @@ func (a *API) logout(w http.ResponseWriter, r *http.Request) {
 		delete(a.store.sessions, cookie.Value)
 		a.store.mu.Unlock()
 	}
-	setCookie(w, r, "", -1)
+	a.store.setSessionCookie(w, r, "", -1)
 	respond(w, http.StatusOK, map[string]any{"profile": nil})
 }

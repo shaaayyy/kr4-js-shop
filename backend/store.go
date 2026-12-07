@@ -37,10 +37,11 @@ type database struct {
 }
 
 type store struct {
-	mu       sync.Mutex
-	path     string
-	db       database
-	sessions map[string]session
+	secureCookies bool
+	mu            sync.Mutex
+	path          string
+	db            database
+	sessions      map[string]session
 }
 
 func openStore(path string) (*store, error) {

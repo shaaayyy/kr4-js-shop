@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: freq-shop
+    runtime: go
+    branch: feature/js-basics
+    region: frankfurt
+    plan: starter
+    autoDeployTrigger: "off"
+    buildCommand: go test ./... && go build -o freq-shop .
+    startCommand: test -d /var/data && exec ./freq-shop -addr "0.0.0.0:${PORT}" -behind-https -data /var/data/store.json
+    healthCheckPath: /healthz
+    disk:
+      name: freq-data
+      mountPath: /var/data
+      sizeGB: 1
