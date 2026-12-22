@@ -1,0 +1,70 @@
+#root {
+  min-height: inherit;
+  display: flex;
+  flex-direction: column;
+}
+#root > main {
+  min-width: 0;
+  flex: 1 0 auto;
+}
+.react-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.account-tabs button[aria-pressed="true"] {
+  background: #382b52;
+  border-color: #8f77aa;
+  color: #f1e7ff;
+}
+.account-tabs .account-count {
+  margin-inline-start: 4px;
+}
+.account-identity p {
+  overflow-wrap: anywhere;
+}
+.compact-photo {
+  aspect-ratio: 2 / 1;
+  border-radius: 8px;
+}
+.comparison-product .compact-photo img {
+  max-width: none;
+  height: 100%;
+  border-radius: 0;
+  background: transparent;
+}
+.related-card .compact-photo {
+  border-radius: 13px 13px 0 0;
+}
+.product-detail__price {
+  margin-block: 12px 20px;
+}
+.react-nav .header-search button {
+  flex-shrink: 0;
+}
+.catalog-results {
+  min-width: 0;
+}
+@media (max-width: 1023px) {
+  .header .react-nav .nav:not(.nav--open) {
+    display: none;
+  }
+  .header .react-nav .nav--open {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 530px) {
+  .account-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  #root:has(.manufacturer-picker[open])
+    .support-widget:not(:has(.support-widget__panel)),
+  #root:has(.manufacturer-picker[open]) .back-to-top {
+    visibility: hidden;
+  }
+}

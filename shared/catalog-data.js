@@ -364,3 +364,5 @@ const PRODUCT_DETAILS = {
     alt: 'Коллаж Waves Classic Dynamics объединяет светлый CLA-2A с центральным стрелочным индикатором и две версии CLA-76: светлую с синей полосой и чёрную.',
   },
 };
+
+export { PRODUCTS, PRODUCT_DETAILS };
